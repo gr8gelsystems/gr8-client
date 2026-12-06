@@ -204,11 +204,13 @@ select.fld{background:#fffef6}
  #grip-hint{display:none}
 }
 /* ---------- dialogs / toast / drag ghost ---------- */
-#toast{position:fixed;left:50%;bottom:calc(90px + var(--sab));transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-size:17px;z-index:120;opacity:0;transition:none;pointer-events:none;max-width:94vw;text-align:center;display:flex;align-items:center;gap:12px;justify-content:center}
+#toast{position:fixed;left:50%;bottom:calc(82px + var(--sab));transform:translateX(-50%);background:#111;color:#fff;padding:6px 14px;border-radius:999px;font-size:14px;line-height:1.25;z-index:120;opacity:0;transition:none;pointer-events:none;max-width:86vw;text-align:center;display:flex;align-items:center;gap:10px;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#toast>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body.cp-open #toast:not(.act){display:none}
 #toast.on{opacity:1}
 #toast.on.act{pointer-events:auto}
 @media (min-width:700px){#toast{bottom:24px}}
-#toast button{background:var(--y);color:#111;border:0;border-radius:8px;font-weight:800;min-height:40px;padding:0 14px;font-size:16px}
+#toast button{background:var(--y);color:#111;border:0;border-radius:8px;font-weight:800;min-height:36px;padding:0 12px;font-size:15px}
 #resendLast{display:none;background:none;border:0;color:#ffd54a;text-decoration:underline;font-size:14px;font-weight:700;min-height:44px;padding:0 8px;white-space:nowrap}
 #resendLast.on{display:inline-flex;align-items:center}
 #btnOrders{flex:none}
@@ -240,8 +242,10 @@ select.fld{background:#fffef6}
 .ohempty{text-align:center;color:#555;padding:40px 16px;font-size:18px}
 #ohDetail .ohsum{background:#fff;border-radius:14px;padding:16px;margin:0 0 12px}
 #ohDetail .ohsum h2{margin:0 0 8px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#7a5a00}
-#ohDetail .rline{display:block;width:100%;text-align:left;background:#f7f7f7;border:2px solid #eee;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:16px}
-#ohDetail .rline .tot{float:right;font-weight:800}
+#ohDetail .rline{display:flow-root;width:100%;text-align:left;background:#f7f7f7;border:2px solid #eee;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:16px}
+#ohDetail .rline .tot{float:right;font-weight:800;margin:0 0 0 10px}
+#ohDetail .ohsum .meta{border:0;padding:0;margin:2px 0;text-align:left;color:#555;font-size:15px}
+#cpick.clearonly #cpSearch,#cpick.clearonly .multi{display:none}
 #ohDetail .bigtotal{font-size:28px;font-weight:800;margin:8px 0}
 #ohDetail .ohacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 #ohDetail .ohacts .tbtn{width:100%;min-height:56px;font-size:18px;font-weight:800}
@@ -320,7 +324,7 @@ select.fld{background:#fffef6}
 #sflow .redos{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
 #sflow .redos button{background:none;border:0;color:#1d5fbf;text-decoration:underline;font-size:17px;min-height:44px;padding:0}
 #sflow .step{display:inline-block;background:var(--y);color:#111;font-weight:800;font-size:14px;padding:4px 10px;border-radius:8px;margin-bottom:8px;letter-spacing:.04em}
-#sflow .how{background:#f1f3f5;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:17px;line-height:1.45}
+#sflow .how{background:#f1f3f5;color:#111;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:17px;line-height:1.45}
 #sflow .how b{font-size:18px}
 #sflow .prev{display:block;width:100%;max-width:260px;margin:0 auto 12px;border:1px solid #ccc;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #sflow .files{font-size:14px;color:#555;margin:0 0 10px;text-align:center}
@@ -508,7 +512,7 @@ select.fld{background:#fffef6}
  <input id="cpSearch" type="search" autocomplete="off" autocapitalize="characters" enterkeyhint="search">
  <label class="multi"><input type="checkbox" id="cpMulti"> <span data-t="multi">Pick several colors (each gets its own line)</span></label>
  <div id="cpList"></div>
- <div class="ft"><span class="ftype"><input id="cpType" autocapitalize="characters" enterkeyhint="done"><button class="tbtn" id="cpUse" data-t="use">Use typed</button></span><button class="tbtn sm" id="cpNone" data-t="nocolor">No color</button></div>
+</div>
 </div></div>
 <div id="ncust" role="dialog" aria-modal="true"><div class="bg" data-nc="close"></div><div class="card">
  <h2 id="ncTitle">My Info</h2>
@@ -525,7 +529,7 @@ select.fld{background:#fffef6}
  <input id="ncAddr" autocapitalize="characters" autocomplete="street-address">
  <div class="row2">
   <div><label for="ncCity"><span data-t="miCity">City</span> <span class="req">*</span></label><input id="ncCity" autocapitalize="characters" autocomplete="address-level2"></div>
-  <div><label for="ncState"><span data-t="miState">State</span> <span class="req">*</span></label><input id="ncState" autocapitalize="characters" maxlength="2" autocomplete="address-level1" placeholder="FL"></div>
+  <div><label for="ncState"><span data-t="miState">State</span> <span class="req">*</span></label><input id="ncState" autocapitalize="characters" maxlength="2" autocomplete="address-level1" placeholder="ST"></div>
   <div><label for="ncZip"><span data-t="miZip">ZIP</span> <span class="req">*</span></label><input id="ncZip" inputmode="numeric" maxlength="10" autocomplete="postal-code"></div>
  </div>
  <label class="chk" for="ncShipDiff"><input type="checkbox" id="ncShipDiff"> <span data-t="miShipDiff">Ship to a different address</span></label>
@@ -651,11 +655,22 @@ const cents=v=>Math.round((parseFloat(v)||0)*100);
 function mdy(iso){const d=(iso||"").split("-"); return d.length===3?(+d[1])+"/"+(+d[2])+"/"+d[0]:iso;}
 
 /* ---- lay out the order on pages (same grouping as the Excel file: blank row between item types) ---- */
+// row height at a squeeze level: group-separator (blank) rows shrink to half once rows have to be tightened
+const rowH=(r,rs)=>r.ht*PT*rs*(r.blank&&rs<1?0.5:1);
 function layout(order){
   const rows=[]; const by=[],grp={};
   order.lines.forEach(l=>{ if(!grp[l.group]){grp[l.group]=[];by.push(l.group)} grp[l.group].push(l); });
   let r=10; by.forEach((g,gi)=>{ if(gi>0){ rows.push({blank:true,ht:ROW_HT[r]||15}); r++; } grp[g].forEach(l=>{ rows.push({l,ht:ROW_HT[r]||15}); r++; }); });
-  const pages=[]; let pg={rows:[],top:1952}; let y=pg.top; const LIMIT=4690, BLOCK=1640;
+  const LIMIT=4690, BLOCK=1640;
+  // 1) a short order must fit on ONE page with its totals (Michael, Dec 6): tighten the totals block first (down to 74%),
+  //    then the rows (down to 80%, separator rows to half); only an order that still does not fit is split over several pages.
+  { const body=rows.slice(); while(body.length && body[body.length-1].blank) body.pop();
+    for(const rs of [1,0.95,0.9,0.85,0.8]){
+      const end=1952+body.reduce((a,r)=>a+rowH(r,rs),0);
+      if(end+BLOCK<=4743) return [{rows:body,top:1952,rowScale:rs}];
+      if(end+BLOCK*0.74<=4738) return [{rows:body,top:1952,rowScale:rs,blockScale:(4738-end)/BLOCK}];
+    } }
+  const pages=[]; let pg={rows:[],top:1952}; let y=pg.top;
   rows.forEach(row=>{
     const h=row.ht*PT;
     if(y+h>LIMIT){ pages.push(pg); pg={rows:[],top:1300}; y=pg.top; if(row.blank) return; }
@@ -712,9 +727,9 @@ function drawPage(ctx,order,pages,pi,A){
     txt(ctx,mdy(order.date),2973.5,1665,11,{align:"center"});
     if(N>1) txt(ctx,`Page 1 of ${N}`,3584,1762,9,{align:"right",color:"#555"});
   } else {
-    txt(ctx,"Invoice To :",258,1060,11,{b:1}); txt(ctx,c.name||"",620,1060,11,{b:1,maxW:1700});
-    txt(ctx,(order.invoice_number||"")+"   ·   "+mdy(order.date),3584,1060,11,{b:1,align:"right"});
-    txt(ctx,`Page ${pi+1} of ${N}`,3584,1160,9,{align:"right",color:"#555"});
+    txt(ctx,"Invoice To :",258,1040,11,{b:1}); txt(ctx,c.name||"",620,1040,11,{b:1,maxW:1700});
+    txt(ctx,(order.invoice_number||"")+"   ·   "+mdy(order.date),3584,1040,11,{b:1,align:"right"});
+    txt(ctx,`Page ${pi+1} of ${N}`,3584,1108,9,{align:"right",color:"#555"});    // sits above the table header (which starts at y=1145)
   }
   // ---- table ----
   let y=pg.top;
@@ -727,7 +742,7 @@ function drawPage(ctx,order,pages,pi,A){
     txt(ctx,"RATE",3151,hc,11,{b:1,align:"right"}); txt(ctx,"TOTAL",3579,hc,11,{b:1,align:"right"});
     const y0=y;
     pg.rows.forEach(row=>{
-      const h=row.ht*PT, cy=y+h/2+2;
+      const h=rowH(row,pg.rowScale||1), cy=y+h/2+2;
       if(!row.blank){ const l=row.l; const tc=Math.round(l.qty*cents(l.price));
         txt(ctx,l.product,258,cy,10,{maxW:X.E-268});
         const col=l.color||(l.no_charge?"NO CHARGE":""); if(col) txt(ctx,col.trim(),1704,cy,10,{maxW:X.H-1714,b:l.no_charge&&!l.color?1:0});
@@ -819,10 +834,10 @@ return {build,preview,layout,drawPage,loadAssets,makePdf,fileStem,PW,PH};
 })();
 </script>
 <script>
-const CAT = {"groups": ["BASE & BUILDER BOTTLES", "BUILDER JARS", "TOP COATS", "COLORS, LINERS & ART GELS", "SETS & COLLECTIONS", "REFILLS 8OZ / 250ML", "BRUSHES", "DUAL TIPS", "TOOLS", "BITS, FILES & CARE", "LAMPS & MACHINES", "SAMPLES (NO CHARGE)"], "colorsets": {"FLEX BASE COLORS": ["#01 PEACHY PINK", "#02 PINK CRUSH", "#03 UNDER THE SHEETS", "#04 SKIN ON SKIN", "#05 BLUSHED DESIRE", "#06 BEACH FRONT", "#07 KISS ME MORE", "#08 PILLOW TALK", "#09 SAND DUNE", "#10 SEASHELL PINK", "#11 DIAMOND WHITE", "#12 SUNSET ROSE", "#13 ISLAND BLISS", "#14 PINK LEMONADE", "#15 LADY IN PINK", "#16 SAND DOLLAR", "#17 POUTY PINK", "#18 SATIN KISSES", "#19 CANDY", "#20 NATURAL PINK", "#21 GINGER", "#22 FRUIT PUNCH", "#23 STRAWBERRY", "#24 SOFT WHITE", "#25 VANILLA", "#26 LOTUS", "#27 SHORELINE", "#28 PINKISH", "#29 SANDY SHORES", "#30 GREY SKIES", "#31 LYCHEE FLESH", "#32 PASSION PINK", "#33 FULL NUDE", "#34 BLUSHING PLUM", "#35 ALMOND LATTE", "#36 DUSTY LAVENDER", "#37 SAPODILLA", "#38 ROSEWOOD", "#39 PEARLY PINK", "#40 BABY GIRL", "FULL COLLECTION"], "FLEX BUILT-IN COLORS": ["#01 SNOW CARNATION", "#02 PINK ANGEL", "#03 YOUNG MULBERRY", "#04 DESERT MIRAGE", "#05 BERRY YOGURT", "#06 COCONUT SILK", "#07 CHAMPAGNE", "#08 NAKED", "#09 MIST", "#10 BEACH BABE", "#11 BARE", "#12 SWEETHEART", "#13 LEMONADE", "#14 PASTEL PEACH", "#15 PINK QUARTZ", "#16 SOFT SAND", "#17 IRIS", "#18 CHERRY BLOSSOM", "#19 WILD ORCHID", "#20 SAND STORM", "FULL COLLECTION"], "BUILDER GEL JAR": ["#01 WHITE", "#02 SOFT GLOW", "#03 ROSE PETAL", "#04 PRINCESS BLOSSOM", "#05 COSMO BLUSH ", "#06 MILKY WHITE", "#07 PINK TAFFY", "#08 ELECTRIC PINK", "#09 DUSKY ROSE", "#10 PINK GUAVA", "#11 CHIFFON CAKE", "#12 PEACH BLOSSOM", "#13 SAND BAR", "#14 SUGAR GLOSS", "#15 PIXIE PINK", "#17 PETAL", "#18 KISS", "#19 BUBBLE", "#20 BEIGE", "#16 BALLET", "#21 PINK MERMAID", "#22 PRINCESS", "#23 NUDE PINK", "#24 BALLET PINK", "#25 ICE WHITE", "#26 TOFFEE ", "#27 PINK STAR", "#28 BABY PINK", "#29 CANDY KISS", "#30 NAKED TAN", "FULL COLLECTION"], "D.A.B FUSION": ["#1 WHITE ", "#2 MILKY WHITE", "#3 SUGAR KISS", "#4 BERRY SORBET", "#5 COSMO ROSE", "#6 ICY PEARL", "#7 SKIN DEEP", "#8 PRINCESS", "#9 MILKY PINK", "#10 BARBIE PINK", "#11 CUPCAKE", "#12 BUBBLE GUM", "#13 SOFT PINK", "#14 BRIDAL PINK", "#15 VANILLA CRÈME", "CLEAR ", "CLEAR +PLUS", "FULL COLLECTION"], "NUDE POLISH": ["#1 ONE ", "#2 TWO", "#3 THREE", "#4 FOUR", "#5 FIVE", "#6 SIX", "#7 SEVEN", "#8 EIGHT", "#9 NINE", "#10 TEN", "#11 ELEVEN", "#12 TWELVE", "#13 THIRTEEN", "#14 FOURTEEN", "#15 FIFTEEN", "#16 SIXTEEN", "#17 SEVENTEEN", "#18 EIGHTEEN", "#19 NINETEEN", "#20 TWENTY", "FULL COLLECTION"], "NAIL FILES": ["Type A- 50pcs", "Type A- 10pcs", "Type B- 50pcs", "Type B- 10pcs", "Type C- 50pcs", "Type C- 10pcs", "Type D- 50pcs", "Type D-10pcs"], "DUAL TIPS STYLES": ["1 STYLE TYPE", "2 STYLES TYPE", "3 STYLES TYPE", "4 STYLES TYPE"], "GENERAL": ["WHITE ", "CLEAR", "BACK ORDERED "], "C3": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15"]}, "color_headers": {"FLEX BASE COLORS": "GR8 GEL - FLEX BASE COLORS  20ML #1-40", "FLEX BUILT-IN COLORS": "GR8 GEL - FLEX BUILT-IN COLORS  20ML  #1-20", "BUILDER GEL JAR": "GR8 GEL - BUILDER GEL JAR 60G  #1-30", "D.A.B FUSION": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "NUDE POLISH": "GR8 GEL - NUDE POLISH 15ML  #1-20 ", "NAIL FILES": "GR8 NAIL FILES ", "DUAL TIPS STYLES": null, "GENERAL": null, "C3": "C³ OPENSTOCK C1-C15"}, "excel_color_list": [{"r": 1, "v": "GR8 GEL - FLEX BASE COLORS  20ML #1-40"}, {"r": 2, "v": "#01 PEACHY PINK"}, {"r": 3, "v": "#02 PINK CRUSH"}, {"r": 4, "v": "#03 UNDER THE SHEETS"}, {"r": 5, "v": "#04 SKIN ON SKIN"}, {"r": 6, "v": "#05 BLUSHED DESIRE"}, {"r": 7, "v": "#06 BEACH FRONT"}, {"r": 8, "v": "#07 KISS ME MORE"}, {"r": 9, "v": "#08 PILLOW TALK"}, {"r": 10, "v": "#09 SAND DUNE"}, {"r": 11, "v": "#10 SEASHELL PINK"}, {"r": 12, "v": "#11 DIAMOND WHITE"}, {"r": 13, "v": "#12 SUNSET ROSE"}, {"r": 14, "v": "#13 ISLAND BLISS"}, {"r": 15, "v": "#14 PINK LEMONADE"}, {"r": 16, "v": "#15 LADY IN PINK"}, {"r": 17, "v": "#16 SAND DOLLAR"}, {"r": 18, "v": "#17 POUTY PINK"}, {"r": 19, "v": "#18 SATIN KISSES"}, {"r": 20, "v": "#19 CANDY"}, {"r": 21, "v": "#20 NATURAL PINK"}, {"r": 22, "v": "#21 GINGER"}, {"r": 23, "v": "#22 FRUIT PUNCH"}, {"r": 24, "v": "#23 STRAWBERRY"}, {"r": 25, "v": "#24 SOFT WHITE"}, {"r": 26, "v": "#25 VANILLA"}, {"r": 27, "v": "#26 LOTUS"}, {"r": 28, "v": "#27 SHORELINE"}, {"r": 29, "v": "#28 PINKISH"}, {"r": 30, "v": "#29 SANDY SHORES"}, {"r": 31, "v": "#30 GREY SKIES"}, {"r": 32, "v": "#31 LYCHEE FLESH"}, {"r": 33, "v": "#32 PASSION PINK"}, {"r": 34, "v": "#33 FULL NUDE"}, {"r": 35, "v": "#34 BLUSHING PLUM"}, {"r": 36, "v": "#35 ALMOND LATTE"}, {"r": 37, "v": "#36 DUSTY LAVENDER"}, {"r": 38, "v": "#37 SAPODILLA"}, {"r": 39, "v": "#38 ROSEWOOD"}, {"r": 40, "v": "#39 PEARLY PINK"}, {"r": 41, "v": "#40 BABY GIRL"}, {"r": 42, "v": "FULL COLLECTION"}, {"r": 43, "v": "GR8 GEL - FLEX BUILT-IN COLORS  20ML  #1-20"}, {"r": 44, "v": "#01 SNOW CARNATION"}, {"r": 45, "v": "#02 PINK ANGEL"}, {"r": 46, "v": "#03 YOUNG MULBERRY"}, {"r": 47, "v": "#04 DESERT MIRAGE"}, {"r": 48, "v": "#05 BERRY YOGURT"}, {"r": 49, "v": "#06 COCONUT SILK"}, {"r": 50, "v": "#07 CHAMPAGNE"}, {"r": 51, "v": "#08 NAKED"}, {"r": 52, "v": "#09 MIST"}, {"r": 53, "v": "#10 BEACH BABE"}, {"r": 54, "v": "#11 BARE"}, {"r": 55, "v": "#12 SWEETHEART"}, {"r": 56, "v": "#13 LEMONADE"}, {"r": 57, "v": "#14 PASTEL PEACH"}, {"r": 58, "v": "#15 PINK QUARTZ"}, {"r": 59, "v": "#16 SOFT SAND"}, {"r": 60, "v": "#17 IRIS"}, {"r": 61, "v": "#18 CHERRY BLOSSOM"}, {"r": 62, "v": "#19 WILD ORCHID"}, {"r": 63, "v": "#20 SAND STORM"}, {"r": 64, "v": "FULL COLLECTION"}, {"r": 65, "v": "GR8 GEL - BUILDER GEL JAR 60G  #1-30"}, {"r": 66, "v": "#01 WHITE"}, {"r": 67, "v": "#02 SOFT GLOW"}, {"r": 68, "v": "#03 ROSE PETAL"}, {"r": 69, "v": "#04 PRINCESS BLOSSOM"}, {"r": 70, "v": "#05 COSMO BLUSH "}, {"r": 71, "v": "#06 MILKY WHITE"}, {"r": 72, "v": "#07 PINK TAFFY"}, {"r": 73, "v": "#08 ELECTRIC PINK"}, {"r": 74, "v": "#09 DUSKY ROSE"}, {"r": 75, "v": "#10 PINK GUAVA"}, {"r": 76, "v": "#11 CHIFFON CAKE"}, {"r": 77, "v": "#12 PEACH BLOSSOM"}, {"r": 78, "v": "#13 SAND BAR"}, {"r": 79, "v": "#14 SUGAR GLOSS"}, {"r": 80, "v": "#15 PIXIE PINK"}, {"r": 81, "v": "#17 PETAL"}, {"r": 82, "v": "#18 KISS"}, {"r": 83, "v": "#19 BUBBLE"}, {"r": 84, "v": "#20 BEIGE"}, {"r": 85, "v": "#16 BALLET"}, {"r": 86, "v": "#21 PINK MERMAID"}, {"r": 87, "v": "#22 PRINCESS"}, {"r": 88, "v": "#23 NUDE PINK"}, {"r": 89, "v": "#24 BALLET PINK"}, {"r": 90, "v": "#25 ICE WHITE"}, {"r": 91, "v": "#26 TOFFEE "}, {"r": 92, "v": "#27 PINK STAR"}, {"r": 93, "v": "#28 BABY PINK"}, {"r": 94, "v": "#29 CANDY KISS"}, {"r": 95, "v": "#30 NAKED TAN"}, {"r": 96, "v": "FULL COLLECTION"}, {"r": 97, "v": "GR8 GEL - D.A.B FUSION GEL 60G #1-15"}, {"r": 98, "v": "#1 WHITE "}, {"r": 99, "v": "#2 MILKY WHITE"}, {"r": 100, "v": "#3 SUGAR KISS"}, {"r": 101, "v": "#4 BERRY SORBET"}, {"r": 102, "v": "#5 COSMO ROSE"}, {"r": 103, "v": "#6 ICY PEARL"}, {"r": 104, "v": "#7 SKIN DEEP"}, {"r": 105, "v": "#8 PRINCESS"}, {"r": 106, "v": "#9 MILKY PINK"}, {"r": 107, "v": "#10 BARBIE PINK"}, {"r": 108, "v": "#11 CUPCAKE"}, {"r": 109, "v": "#12 BUBBLE GUM"}, {"r": 110, "v": "#13 SOFT PINK"}, {"r": 111, "v": "#14 BRIDAL PINK"}, {"r": 112, "v": "#15 VANILLA CRÈME"}, {"r": 113, "v": "CLEAR "}, {"r": 114, "v": "CLEAR +PLUS"}, {"r": 115, "v": "FULL COLLECTION"}, {"r": 116, "v": "GR8 GEL - NUDE POLISH 15ML  #1-20 "}, {"r": 117, "v": "#1 ONE "}, {"r": 118, "v": "#2 TWO"}, {"r": 119, "v": "#3 THREE"}, {"r": 120, "v": "#4 FOUR"}, {"r": 121, "v": "#5 FIVE"}, {"r": 122, "v": "#6 SIX"}, {"r": 123, "v": "#7 SEVEN"}, {"r": 124, "v": "#8 EIGHT"}, {"r": 125, "v": "#9 NINE"}, {"r": 126, "v": "#10 TEN"}, {"r": 127, "v": "#11 ELEVEN"}, {"r": 128, "v": "#12 TWELVE"}, {"r": 129, "v": "#13 THIRTEEN"}, {"r": 130, "v": "#14 FOURTEEN"}, {"r": 131, "v": "#15 FIFTEEN"}, {"r": 132, "v": "#16 SIXTEEN"}, {"r": 133, "v": "#17 SEVENTEEN"}, {"r": 134, "v": "#18 EIGHTEEN"}, {"r": 135, "v": "#19 NINETEEN"}, {"r": 136, "v": "#20 TWENTY"}, {"r": 137, "v": "FULL COLLECTION"}, {"r": 138, "v": "WHITE "}, {"r": 139, "v": "CLEAR"}, {"r": 140, "v": "BACK ORDERED "}, {"r": 141, "v": "GR8 NAIL FILES "}, {"r": 142, "v": "Type A- 50pcs"}, {"r": 143, "v": "Type A- 10pcs"}, {"r": 144, "v": "Type B- 50pcs"}, {"r": 145, "v": "Type B- 10pcs"}, {"r": 146, "v": "Type C- 50pcs"}, {"r": 147, "v": "Type C- 10pcs"}, {"r": 148, "v": "Type D- 50pcs"}, {"r": 149, "v": "Type D-10pcs"}, {"r": 151, "v": "1 STYLE TYPE"}, {"r": 152, "v": "2 STYLES TYPE"}, {"r": 153, "v": "3 STYLES TYPE"}, {"r": 154, "v": "4 STYLES TYPE"}], "codes": {}, "products": [{"name": "GR8 GEL - ALL IN ONE BASE 20ML", "excel_name": "GR8 GEL - ALL IN ONE BASE 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - ALL IN ONE 35ML", "excel_name": "GR8 GEL - ALL IN ONE 35ML", "aliases": [], "price": 10.5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE CLEAR 20ML", "excel_name": "GR8 GEL - FLEX BASE CLEAR 20ML", "aliases": [], "price": 6.5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "excel_name": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "aliases": [], "price": 6.5, "group": "BASE & BUILDER BOTTLES", "colors": "FLEX BASE COLORS", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - FLEX BUILT-IN CLEAR 20ML", "excel_name": "GR8 GEL - FLEX BUILT-IN CLEAR 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT IN CLEAR 35ML", "excel_name": "GR8 GEL - FLEX BUILT IN CLEAR 35ML", "aliases": [], "price": 10, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "excel_name": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": "FLEX BUILT-IN COLORS", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - MEGA X 20ML", "excel_name": "GR8 GEL - MEGA X 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MEGA X 35ML", "excel_name": "GR8 GEL - MEGA X 35ML", "aliases": [], "price": 10, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BONDER 20ML", "excel_name": "GR8 GEL - BONDER 20ML", "aliases": [], "price": 5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "excel_name": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "aliases": [], "price": 8, "group": "BUILDER JARS", "colors": "BUILDER GEL JAR", "picker": "own", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - BUILDER BASE JAR", "excel_name": "GR8 GEL - BUILDER BASE JAR", "aliases": [], "price": 9, "group": "BUILDER JARS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "excel_name": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "aliases": [], "price": 7.5, "group": "BUILDER JARS", "colors": "D.A.B FUSION", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - EXTREME SHINE TOP COAT 20ML", "excel_name": "GR8 GEL - EXTREME SHINE TOP COAT 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX TOP COAT", "excel_name": "GR8 GEL - FLEX TOP COAT", "aliases": [], "price": 6.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MATTE TOP 20ML", "excel_name": "GR8 GEL - MATTE TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CHROME TOP 20ML", "excel_name": "GR8 GEL - CHROME TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BLOOMING TOP 20ML", "excel_name": "GR8 GEL - BLOOMING TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NUDE POLISH 15ML #1-20", "excel_name": "GR8 GEL - NUDE POLISH 15ML #1-20", "aliases": [], "price": 3.5, "group": "COLORS, LINERS & ART GELS", "colors": "NUDE POLISH", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - SUPER WHITE 20ML", "excel_name": "GR8 GEL - SUPER WHITE 20ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BLACK POLISH 20ML", "excel_name": "GR8 GEL - BLACK POLISH 20ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE BASE", "excel_name": "GR8 GEL - POKE BASE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE GEL BASE BLACK", "excel_name": "GR8 GEL - POKE GEL BASE BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE GEL BASE WHITE", "excel_name": "GR8 GEL - POKE GEL BASE WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP TOP", "excel_name": "GR8 GEL - WATER DROP TOP", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP BASE", "excel_name": "GR8 GEL - WATER DROP BASE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP COLOR", "excel_name": "GR8 GEL - WATER DROP COLOR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - RHINESTONE GEL BOTTLE 15ML", "excel_name": "GR8 GEL - RHINESTONE GEL BOTTLE 15ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D GEL MOLDING 15ML", "excel_name": "GR8 GEL - 3D GEL MOLDING 15ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER BLACK", "excel_name": "GR8 GEL - 3D LINER BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER WHITE", "excel_name": "GR8 GEL - 3D LINER WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER CLEAR", "excel_name": "GR8 GEL - 3D LINER CLEAR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - WAVE GEL WHITE", "excel_name": "GR8 GEL - WAVE GEL WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WAVE GEL BLACK", "excel_name": "GR8 GEL - WAVE GEL BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D GEL WHITE", "excel_name": "GR8 GEL - 4D GEL WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D GEL CLEAR", "excel_name": "GR8 GEL - 4D GEL CLEAR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - OMBRE PAT GEL", "excel_name": "GR8 GEL - OMBRE PAT GEL", "aliases": [], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - PEARL OMBRE", "excel_name": "GR8 GEL - PEARL OMBRE", "aliases": [], "price": 7.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE SET", "excel_name": "GR8 GEL - FLEX BASE SET", "aliases": [], "price": 280, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BUILT IN SET", "excel_name": "GR8 GEL - FLEX BUILT IN SET", "aliases": [], "price": 140, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR SET", "excel_name": "GR8 GEL - BUILDER GEL JAR SET", "aliases": [], "price": 240, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NUDE POLISH SET", "excel_name": "GR8 GEL - NUDE POLISH SET", "aliases": [], "price": 70, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DIAMOND COLLECTION", "excel_name": "GR8 GEL - DIAMOND COLLECTION", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - C³ CRIMSON COLLECTION", "excel_name": "GR8 GEL - CRIMSON COLLECTION", "aliases": ["GR8 GEL - C3 CRIMSON COLLECTION", "GR8 GEL - CRIMSON COLLECTION"], "price": 90, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET A", "excel_name": "GR8 GEL - CATS EYE SET A", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET B", "excel_name": "GR8 GEL - CATS EYE SET B", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET C", "excel_name": "GR8 GEL - CATS EYE SET C", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX GEL SET", "excel_name": "GR8 GEL - FLEX GEL SET", "aliases": [], "price": 35, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D AURORA GEL SET", "excel_name": "GR8 GEL - 4D AURORA GEL SET", "aliases": [], "price": 33, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE CLEAR REFILL 8OZ/250ML", "excel_name": "GR8 GEL - FLEX BASE CLEAR REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN REFILL 8OZ/250ML", "excel_name": "GR8 GEL - FLEX BUILT-IN REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR REFILL 8OZ/250ML", "excel_name": "GR8 GEL - BUILDER GEL JAR REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - ALL IN ONE REFILL 8OZ/250ML", "excel_name": "GR8 GEL - ALL IN ONE REFILL 8OZ/250ML", "aliases": [], "price": 40, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - TOP COAT REFILL SET 8OZ/250ML", "excel_name": "GR8 GEL - TOP COAT REFILL SET 8OZ/250ML", "aliases": [], "price": 45, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MEGA X REFILL", "excel_name": "GR8 GEL - MEGA X REFILL", "aliases": [], "price": 40, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - SUPER WHITE REFILL", "excel_name": "GR8 GEL - SUPER WHITE REFILL", "aliases": [], "price": 28, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - SUPER BLACK REFILL", "excel_name": "GR8 GEL - SUPER BLACK REFILL", "aliases": [], "price": 25, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH TYPE 1", "excel_name": "GR8 GEL - GEL BRUSH TYPE 1", "aliases": [], "price": 5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH TYPE 2", "excel_name": "GR8 GEL - GEL BRUSH TYPE 2", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BUILDER BRUSH 1 HEAD", "excel_name": "GR8 GEL - GEL BUILDER BRUSH 1 HEAD", "aliases": [], "price": 5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH 2 HEAD", "excel_name": "GR8 GEL - GEL BRUSH 2 HEAD", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER FLAT & ROUND BRUSH", "excel_name": "GR8 GEL - BUILDER FLAT & ROUND BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER BRUSH & LINER", "excel_name": "GR8 GEL - BUILDER BRUSH & LINER", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DOUBLE LINER SHORT BRUSH", "excel_name": "GR8 GEL - DOUBLE LINER SHORT BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DOUBLE LONG LINER BRUSH", "excel_name": "GR8 GEL - DOUBLE LONG LINER BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - LINER BRUSH 2 HEADS", "excel_name": "GR8 GEL - LINER BRUSH 2 HEADS", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLOWER BRUSH 2 HEAD", "excel_name": "GR8 GEL - FLOWER BRUSH 2 HEAD", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FRENCH BRUSH 3 SIZES", "excel_name": "GR8 GEL - FRENCH BRUSH 3 SIZES", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - OMBRE & FLOWER", "excel_name": "GR8 GEL - OMBRE & FLOWER", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DAB BRUSH REGULAR", "excel_name": "GR8 GEL - DAB BRUSH REGULAR", "aliases": [], "price": 7, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DAB BRUSH KOLINSKY", "excel_name": "GR8 GEL - DAB BRUSH KOLINSKY", "aliases": [], "price": 8.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL SANDWICH FORMING TIPS", "excel_name": "GR8 GEL - DUAL SANDWICH FORMING TIPS", "aliases": [], "price": 8, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL TIPS 12 STYLES", "excel_name": "GR8 GEL - DUAL TIPS 12 STYLES", "aliases": [], "price": 7, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL TIPS 4 STYLES", "excel_name": "GR8 GEL - DUAL TIPS 4 STYLES", "aliases": [], "price": 8, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE BALL TOOL", "excel_name": "GR8 GEL - CATS EYE BALL TOOL", "aliases": [], "price": 1, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE RED TOOL", "excel_name": "GR8 GEL - CATS EYE RED TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE WOOD TOOL", "excel_name": "GR8 GEL - CATS EYE WOOD TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE FRENCH TOOL", "excel_name": "GR8 GEL - CATS EYE FRENCH TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - OMBRE SPONGE TOOL", "excel_name": "GR8 GEL - OMBRE SPONGE TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL BIT FOR CUTICLES", "excel_name": "GR8 GEL - NAIL BIT FOR CUTICLES", "aliases": [], "price": 13, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL BIT FOR LARGE REMOVALS", "excel_name": "GR8 GEL - NAIL BIT FOR LARGE REMOVALS", "aliases": [], "price": 14, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL FILES", "excel_name": "GR8 GEL - NAIL FILES", "aliases": [], "price": 18, "group": "BITS, FILES & CARE", "colors": "NAIL FILES", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - REMOVER GREEN", "excel_name": "GR8 GEL - REMOVER GREEN", "aliases": [], "price": 15, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - REMOVER BLACK", "excel_name": "GR8 GEL - REMOVER BLACK", "aliases": [], "price": 15, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CUTICLE OIL", "excel_name": "GR8 GEL - CUTICLE OIL", "aliases": [], "price": 1.75, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - LED GEL LAMP 128WATT", "excel_name": "GR8 GEL - LED GEL LAMP 128WATT", "aliases": [], "price": 95, "group": "LAMPS & MACHINES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL DRILL MACHINE", "excel_name": "GR8 GEL - NAIL DRILL MACHINE", "aliases": [], "price": 65, "group": "LAMPS & MACHINES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE GEL", "excel_name": "GR8 GEL - CATS EYE GEL", "aliases": [], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - C³ OPENSTOCK", "excel_name": "GR8 GEL - C3 SINGLE BOTTLES", "aliases": ["GR8 GEL - C3 OPENSTOCK", "C³ OPENSTOCK", "C3 OPENSTOCK", "GR8 GEL - C³ SINGLE BOTTLES", "GR8 GEL - C3 SINGLE BOTTLES", "C³ SINGLE BOTTLES", "C3 SINGLE BOTTLES"], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": "C3", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - SAMPLE COLOR CHART", "excel_name": "GR8 GEL - SAMPLE COLOR CHART", "aliases": ["SAMPLE COLOR CHART", "COLOR CHART", "SAMPLE COLOR CHARTS", "GR8 GEL - COLOR CHART"], "price": 0, "group": "SAMPLES (NO CHARGE)", "colors": null, "picker": "none", "extra_options": null, "no_charge": true}], "customers": []};
+const CAT = {"groups": ["BASE & BUILDER BOTTLES", "BUILDER JARS", "TOP COATS", "COLORS, LINERS & ART GELS", "SETS & COLLECTIONS", "REFILLS 8OZ / 250ML", "BRUSHES", "DUAL TIPS", "TOOLS", "BITS, FILES & CARE", "LAMPS & MACHINES", "SAMPLES (NO CHARGE)"], "colorsets": {"FLEX BASE COLORS": ["#01 PEACHY PINK", "#02 PINK CRUSH", "#03 UNDER THE SHEETS", "#04 SKIN ON SKIN", "#05 BLUSHED DESIRE", "#06 BEACH FRONT", "#07 KISS ME MORE", "#08 PILLOW TALK", "#09 SAND DUNE", "#10 SEASHELL PINK", "#11 DIAMOND WHITE", "#12 SUNSET ROSE", "#13 ISLAND BLISS", "#14 PINK LEMONADE", "#15 LADY IN PINK", "#16 SAND DOLLAR", "#17 POUTY PINK", "#18 SATIN KISSES", "#19 CANDY", "#20 NATURAL PINK", "#21 GINGER", "#22 FRUIT PUNCH", "#23 STRAWBERRY", "#24 SOFT WHITE", "#25 VANILLA", "#26 LOTUS", "#27 SHORELINE", "#28 PINKISH", "#29 SANDY SHORES", "#30 GREY SKIES", "#31 LYCHEE FLESH", "#32 PASSION PINK", "#33 FULL NUDE", "#34 BLUSHING PLUM", "#35 ALMOND LATTE", "#36 DUSTY LAVENDER", "#37 SAPODILLA", "#38 ROSEWOOD", "#39 PEARLY PINK", "#40 BABY GIRL", "FULL COLLECTION"], "FLEX BUILT-IN COLORS": ["#01 SNOW CARNATION", "#02 PINK ANGEL", "#03 YOUNG MULBERRY", "#04 DESERT MIRAGE", "#05 BERRY YOGURT", "#06 COCONUT SILK", "#07 CHAMPAGNE", "#08 NAKED", "#09 MIST", "#10 BEACH BABE", "#11 BARE", "#12 SWEETHEART", "#13 LEMONADE", "#14 PASTEL PEACH", "#15 PINK QUARTZ", "#16 SOFT SAND", "#17 IRIS", "#18 CHERRY BLOSSOM", "#19 WILD ORCHID", "#20 SAND STORM", "FULL COLLECTION"], "BUILDER GEL JAR": ["#01 WHITE", "#02 SOFT GLOW", "#03 ROSE PETAL", "#04 PRINCESS BLOSSOM", "#05 COSMO BLUSH", "#06 MILKY WHITE", "#07 PINK TAFFY", "#08 ELECTRIC PINK", "#09 DUSKY ROSE", "#10 PINK GUAVA", "#11 CHIFFON CAKE", "#12 PEACH BLOSSOM", "#13 SAND BAR", "#14 SUGAR GLOSS", "#15 PIXIE PINK", "#16 BALLET", "#17 PETAL", "#18 KISS", "#19 BUBBLE", "#20 BEIGE", "#21 PINK MERMAID", "#22 PRINCESS", "#23 NUDE PINK", "#24 BALLET PINK", "#25 ICE WHITE", "#26 TOFFEE", "#27 PINK STAR", "#28 BABY PINK", "#29 CANDY KISS", "#30 NAKED TAN", "FULL COLLECTION"], "D.A.B FUSION": ["#01 WHITE", "#02 MILKY WHITE", "#03 SUGAR KISS", "#04 BERRY SORBET", "#05 COSMO ROSE", "#06 ICY PEARL", "#07 SKIN DEEP", "#08 PRINCESS", "#09 MILKY PINK", "#10 BARBIE PINK", "#11 CUPCAKE", "#12 BUBBLE GUM", "#13 SOFT PINK", "#14 BRIDAL PINK", "#15 VANILLA CRÈME", "CLEAR", "CLEAR PLUS+", "FULL COLLECTION"], "NUDE POLISH": ["#01 ONE", "#02 TWO", "#03 THREE", "#04 FOUR", "#05 FIVE", "#06 SIX", "#07 SEVEN", "#08 EIGHT", "#09 NINE", "#10 TEN", "#11 ELEVEN", "#12 TWELVE", "#13 THIRTEEN", "#14 FOURTEEN", "#15 FIFTEEN", "#16 SIXTEEN", "#17 SEVENTEEN", "#18 EIGHTEEN", "#19 NINETEEN", "#20 TWENTY", "FULL COLLECTION"], "NAIL FILES": ["Type A- 50pcs", "Type A- 10pcs", "Type B- 50pcs", "Type B- 10pcs", "Type C- 50pcs", "Type C- 10pcs", "Type D- 50pcs", "Type D- 10pcs"], "DUAL TIPS STYLES": ["1 STYLE TYPE", "2 STYLES TYPE", "3 STYLES TYPE", "4 STYLES TYPE"], "GENERAL": ["WHITE", "CLEAR", "BACK ORDERED"], "C3": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15"]}, "color_headers": {"FLEX BASE COLORS": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "FLEX BUILT-IN COLORS": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "BUILDER GEL JAR": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "D.A.B FUSION": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "NUDE POLISH": "GR8 GEL - NUDE POLISH 15ML #1-20", "NAIL FILES": "GR8 GEL - NAIL FILES", "DUAL TIPS STYLES": null, "GENERAL": null, "C3": "C³ OPENSTOCK C1-C15"}, "excel_color_list": [{"r": 1, "v": "GR8 GEL - FLEX BASE COLORS  20ML #1-40"}, {"r": 2, "v": "#01 PEACHY PINK"}, {"r": 3, "v": "#02 PINK CRUSH"}, {"r": 4, "v": "#03 UNDER THE SHEETS"}, {"r": 5, "v": "#04 SKIN ON SKIN"}, {"r": 6, "v": "#05 BLUSHED DESIRE"}, {"r": 7, "v": "#06 BEACH FRONT"}, {"r": 8, "v": "#07 KISS ME MORE"}, {"r": 9, "v": "#08 PILLOW TALK"}, {"r": 10, "v": "#09 SAND DUNE"}, {"r": 11, "v": "#10 SEASHELL PINK"}, {"r": 12, "v": "#11 DIAMOND WHITE"}, {"r": 13, "v": "#12 SUNSET ROSE"}, {"r": 14, "v": "#13 ISLAND BLISS"}, {"r": 15, "v": "#14 PINK LEMONADE"}, {"r": 16, "v": "#15 LADY IN PINK"}, {"r": 17, "v": "#16 SAND DOLLAR"}, {"r": 18, "v": "#17 POUTY PINK"}, {"r": 19, "v": "#18 SATIN KISSES"}, {"r": 20, "v": "#19 CANDY"}, {"r": 21, "v": "#20 NATURAL PINK"}, {"r": 22, "v": "#21 GINGER"}, {"r": 23, "v": "#22 FRUIT PUNCH"}, {"r": 24, "v": "#23 STRAWBERRY"}, {"r": 25, "v": "#24 SOFT WHITE"}, {"r": 26, "v": "#25 VANILLA"}, {"r": 27, "v": "#26 LOTUS"}, {"r": 28, "v": "#27 SHORELINE"}, {"r": 29, "v": "#28 PINKISH"}, {"r": 30, "v": "#29 SANDY SHORES"}, {"r": 31, "v": "#30 GREY SKIES"}, {"r": 32, "v": "#31 LYCHEE FLESH"}, {"r": 33, "v": "#32 PASSION PINK"}, {"r": 34, "v": "#33 FULL NUDE"}, {"r": 35, "v": "#34 BLUSHING PLUM"}, {"r": 36, "v": "#35 ALMOND LATTE"}, {"r": 37, "v": "#36 DUSTY LAVENDER"}, {"r": 38, "v": "#37 SAPODILLA"}, {"r": 39, "v": "#38 ROSEWOOD"}, {"r": 40, "v": "#39 PEARLY PINK"}, {"r": 41, "v": "#40 BABY GIRL"}, {"r": 42, "v": "FULL COLLECTION"}, {"r": 43, "v": "GR8 GEL - FLEX BUILT-IN COLORS  20ML  #1-20"}, {"r": 44, "v": "#01 SNOW CARNATION"}, {"r": 45, "v": "#02 PINK ANGEL"}, {"r": 46, "v": "#03 YOUNG MULBERRY"}, {"r": 47, "v": "#04 DESERT MIRAGE"}, {"r": 48, "v": "#05 BERRY YOGURT"}, {"r": 49, "v": "#06 COCONUT SILK"}, {"r": 50, "v": "#07 CHAMPAGNE"}, {"r": 51, "v": "#08 NAKED"}, {"r": 52, "v": "#09 MIST"}, {"r": 53, "v": "#10 BEACH BABE"}, {"r": 54, "v": "#11 BARE"}, {"r": 55, "v": "#12 SWEETHEART"}, {"r": 56, "v": "#13 LEMONADE"}, {"r": 57, "v": "#14 PASTEL PEACH"}, {"r": 58, "v": "#15 PINK QUARTZ"}, {"r": 59, "v": "#16 SOFT SAND"}, {"r": 60, "v": "#17 IRIS"}, {"r": 61, "v": "#18 CHERRY BLOSSOM"}, {"r": 62, "v": "#19 WILD ORCHID"}, {"r": 63, "v": "#20 SAND STORM"}, {"r": 64, "v": "FULL COLLECTION"}, {"r": 65, "v": "GR8 GEL - BUILDER GEL JAR 60G  #1-30"}, {"r": 66, "v": "#01 WHITE"}, {"r": 67, "v": "#02 SOFT GLOW"}, {"r": 68, "v": "#03 ROSE PETAL"}, {"r": 69, "v": "#04 PRINCESS BLOSSOM"}, {"r": 70, "v": "#05 COSMO BLUSH "}, {"r": 71, "v": "#06 MILKY WHITE"}, {"r": 72, "v": "#07 PINK TAFFY"}, {"r": 73, "v": "#08 ELECTRIC PINK"}, {"r": 74, "v": "#09 DUSKY ROSE"}, {"r": 75, "v": "#10 PINK GUAVA"}, {"r": 76, "v": "#11 CHIFFON CAKE"}, {"r": 77, "v": "#12 PEACH BLOSSOM"}, {"r": 78, "v": "#13 SAND BAR"}, {"r": 79, "v": "#14 SUGAR GLOSS"}, {"r": 80, "v": "#15 PIXIE PINK"}, {"r": 81, "v": "#17 PETAL"}, {"r": 82, "v": "#18 KISS"}, {"r": 83, "v": "#19 BUBBLE"}, {"r": 84, "v": "#20 BEIGE"}, {"r": 85, "v": "#16 BALLET"}, {"r": 86, "v": "#21 PINK MERMAID"}, {"r": 87, "v": "#22 PRINCESS"}, {"r": 88, "v": "#23 NUDE PINK"}, {"r": 89, "v": "#24 BALLET PINK"}, {"r": 90, "v": "#25 ICE WHITE"}, {"r": 91, "v": "#26 TOFFEE "}, {"r": 92, "v": "#27 PINK STAR"}, {"r": 93, "v": "#28 BABY PINK"}, {"r": 94, "v": "#29 CANDY KISS"}, {"r": 95, "v": "#30 NAKED TAN"}, {"r": 96, "v": "FULL COLLECTION"}, {"r": 97, "v": "GR8 GEL - D.A.B FUSION GEL 60G #1-15"}, {"r": 98, "v": "#1 WHITE "}, {"r": 99, "v": "#2 MILKY WHITE"}, {"r": 100, "v": "#3 SUGAR KISS"}, {"r": 101, "v": "#4 BERRY SORBET"}, {"r": 102, "v": "#5 COSMO ROSE"}, {"r": 103, "v": "#6 ICY PEARL"}, {"r": 104, "v": "#7 SKIN DEEP"}, {"r": 105, "v": "#8 PRINCESS"}, {"r": 106, "v": "#9 MILKY PINK"}, {"r": 107, "v": "#10 BARBIE PINK"}, {"r": 108, "v": "#11 CUPCAKE"}, {"r": 109, "v": "#12 BUBBLE GUM"}, {"r": 110, "v": "#13 SOFT PINK"}, {"r": 111, "v": "#14 BRIDAL PINK"}, {"r": 112, "v": "#15 VANILLA CRÈME"}, {"r": 113, "v": "CLEAR "}, {"r": 114, "v": "CLEAR +PLUS"}, {"r": 115, "v": "FULL COLLECTION"}, {"r": 116, "v": "GR8 GEL - NUDE POLISH 15ML  #1-20 "}, {"r": 117, "v": "#1 ONE "}, {"r": 118, "v": "#2 TWO"}, {"r": 119, "v": "#3 THREE"}, {"r": 120, "v": "#4 FOUR"}, {"r": 121, "v": "#5 FIVE"}, {"r": 122, "v": "#6 SIX"}, {"r": 123, "v": "#7 SEVEN"}, {"r": 124, "v": "#8 EIGHT"}, {"r": 125, "v": "#9 NINE"}, {"r": 126, "v": "#10 TEN"}, {"r": 127, "v": "#11 ELEVEN"}, {"r": 128, "v": "#12 TWELVE"}, {"r": 129, "v": "#13 THIRTEEN"}, {"r": 130, "v": "#14 FOURTEEN"}, {"r": 131, "v": "#15 FIFTEEN"}, {"r": 132, "v": "#16 SIXTEEN"}, {"r": 133, "v": "#17 SEVENTEEN"}, {"r": 134, "v": "#18 EIGHTEEN"}, {"r": 135, "v": "#19 NINETEEN"}, {"r": 136, "v": "#20 TWENTY"}, {"r": 137, "v": "FULL COLLECTION"}, {"r": 138, "v": "WHITE "}, {"r": 139, "v": "CLEAR"}, {"r": 140, "v": "BACK ORDERED "}, {"r": 141, "v": "GR8 NAIL FILES "}, {"r": 142, "v": "Type A- 50pcs"}, {"r": 143, "v": "Type A- 10pcs"}, {"r": 144, "v": "Type B- 50pcs"}, {"r": 145, "v": "Type B- 10pcs"}, {"r": 146, "v": "Type C- 50pcs"}, {"r": 147, "v": "Type C- 10pcs"}, {"r": 148, "v": "Type D- 50pcs"}, {"r": 149, "v": "Type D-10pcs"}, {"r": 151, "v": "1 STYLE TYPE"}, {"r": 152, "v": "2 STYLES TYPE"}, {"r": 153, "v": "3 STYLES TYPE"}, {"r": 154, "v": "4 STYLES TYPE"}], "codes": {}, "renames": {"products": {"GR8 GEL - FLEX BUILT IN CLEAR 35ML": "GR8 GEL - FLEX BUILT-IN CLEAR 35ML", "GR8 GEL - FLEX BUILT IN SET": "GR8 GEL - FLEX BUILT-IN SET", "GR8 GEL - CRIMSON COLLECTION": "GR8 GEL - C³ CRIMSON COLLECTION", "GR8 GEL - C3 SINGLE BOTTLES": "GR8 GEL - C³ OPENSTOCK"}, "colors": {"#05 COSMO BLUSH ": "#05 COSMO BLUSH", "#26 TOFFEE ": "#26 TOFFEE", "#1 WHITE ": "#01 WHITE", "#2 MILKY WHITE": "#02 MILKY WHITE", "#3 SUGAR KISS": "#03 SUGAR KISS", "#4 BERRY SORBET": "#04 BERRY SORBET", "#5 COSMO ROSE": "#05 COSMO ROSE", "#6 ICY PEARL": "#06 ICY PEARL", "#7 SKIN DEEP": "#07 SKIN DEEP", "#8 PRINCESS": "#08 PRINCESS", "#9 MILKY PINK": "#09 MILKY PINK", "CLEAR ": "CLEAR", "CLEAR +PLUS": "CLEAR PLUS+", "#1 ONE ": "#01 ONE", "#2 TWO": "#02 TWO", "#3 THREE": "#03 THREE", "#4 FOUR": "#04 FOUR", "#5 FIVE": "#05 FIVE", "#6 SIX": "#06 SIX", "#7 SEVEN": "#07 SEVEN", "#8 EIGHT": "#08 EIGHT", "#9 NINE": "#09 NINE", "Type D-10pcs": "Type D- 10pcs", "WHITE ": "WHITE", "BACK ORDERED ": "BACK ORDERED"}}, "products": [{"name": "GR8 GEL - ALL IN ONE BASE 20ML", "excel_name": "GR8 GEL - ALL IN ONE BASE 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - ALL IN ONE 35ML", "excel_name": "GR8 GEL - ALL IN ONE 35ML", "aliases": [], "price": 10.5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE CLEAR 20ML", "excel_name": "GR8 GEL - FLEX BASE CLEAR 20ML", "aliases": [], "price": 6.5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "excel_name": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "aliases": [], "price": 6.5, "group": "BASE & BUILDER BOTTLES", "colors": "FLEX BASE COLORS", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - FLEX BUILT-IN CLEAR 20ML", "excel_name": "GR8 GEL - FLEX BUILT-IN CLEAR 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN CLEAR 35ML", "excel_name": "GR8 GEL - FLEX BUILT IN CLEAR 35ML", "aliases": ["GR8 GEL - FLEX BUILT IN CLEAR 35ML"], "price": 10, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "excel_name": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": "FLEX BUILT-IN COLORS", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - MEGA X 20ML", "excel_name": "GR8 GEL - MEGA X 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MEGA X 35ML", "excel_name": "GR8 GEL - MEGA X 35ML", "aliases": [], "price": 10, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BONDER 20ML", "excel_name": "GR8 GEL - BONDER 20ML", "aliases": [], "price": 5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "excel_name": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "aliases": [], "price": 8, "group": "BUILDER JARS", "colors": "BUILDER GEL JAR", "picker": "own", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - BUILDER BASE JAR", "excel_name": "GR8 GEL - BUILDER BASE JAR", "aliases": [], "price": 9, "group": "BUILDER JARS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "excel_name": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "aliases": [], "price": 7.5, "group": "BUILDER JARS", "colors": "D.A.B FUSION", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - EXTREME SHINE TOP COAT 20ML", "excel_name": "GR8 GEL - EXTREME SHINE TOP COAT 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX TOP COAT", "excel_name": "GR8 GEL - FLEX TOP COAT", "aliases": [], "price": 6.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MATTE TOP 20ML", "excel_name": "GR8 GEL - MATTE TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CHROME TOP 20ML", "excel_name": "GR8 GEL - CHROME TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BLOOMING TOP 20ML", "excel_name": "GR8 GEL - BLOOMING TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NUDE POLISH 15ML #1-20", "excel_name": "GR8 GEL - NUDE POLISH 15ML #1-20", "aliases": [], "price": 3.5, "group": "COLORS, LINERS & ART GELS", "colors": "NUDE POLISH", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - SUPER WHITE 20ML", "excel_name": "GR8 GEL - SUPER WHITE 20ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BLACK POLISH 20ML", "excel_name": "GR8 GEL - BLACK POLISH 20ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE BASE", "excel_name": "GR8 GEL - POKE BASE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE GEL BASE BLACK", "excel_name": "GR8 GEL - POKE GEL BASE BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE GEL BASE WHITE", "excel_name": "GR8 GEL - POKE GEL BASE WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP TOP", "excel_name": "GR8 GEL - WATER DROP TOP", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP BASE", "excel_name": "GR8 GEL - WATER DROP BASE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP COLOR", "excel_name": "GR8 GEL - WATER DROP COLOR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - RHINESTONE GEL BOTTLE 15ML", "excel_name": "GR8 GEL - RHINESTONE GEL BOTTLE 15ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D GEL MOLDING 15ML", "excel_name": "GR8 GEL - 3D GEL MOLDING 15ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER BLACK", "excel_name": "GR8 GEL - 3D LINER BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER WHITE", "excel_name": "GR8 GEL - 3D LINER WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER CLEAR", "excel_name": "GR8 GEL - 3D LINER CLEAR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - WAVE GEL WHITE", "excel_name": "GR8 GEL - WAVE GEL WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WAVE GEL BLACK", "excel_name": "GR8 GEL - WAVE GEL BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D GEL WHITE", "excel_name": "GR8 GEL - 4D GEL WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D GEL CLEAR", "excel_name": "GR8 GEL - 4D GEL CLEAR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - OMBRE PAT GEL", "excel_name": "GR8 GEL - OMBRE PAT GEL", "aliases": [], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - PEARL OMBRE", "excel_name": "GR8 GEL - PEARL OMBRE", "aliases": [], "price": 7.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE SET", "excel_name": "GR8 GEL - FLEX BASE SET", "aliases": [], "price": 280, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BUILT-IN SET", "excel_name": "GR8 GEL - FLEX BUILT IN SET", "aliases": ["GR8 GEL - FLEX BUILT IN SET", "GR8 GEL - FLEX BUILT IN SET OF 20", "GR8 GEL - FLEX BUILT-IN SET OF 20"], "price": 140, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR SET", "excel_name": "GR8 GEL - BUILDER GEL JAR SET", "aliases": [], "price": 240, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NUDE POLISH SET", "excel_name": "GR8 GEL - NUDE POLISH SET", "aliases": [], "price": 70, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DIAMOND COLLECTION", "excel_name": "GR8 GEL - DIAMOND COLLECTION", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - C³ CRIMSON COLLECTION", "excel_name": "GR8 GEL - CRIMSON COLLECTION", "aliases": ["GR8 GEL - C3 CRIMSON COLLECTION", "GR8 GEL - CRIMSON COLLECTION"], "price": 90, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET A", "excel_name": "GR8 GEL - CATS EYE SET A", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET B", "excel_name": "GR8 GEL - CATS EYE SET B", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET C", "excel_name": "GR8 GEL - CATS EYE SET C", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX GEL SET", "excel_name": "GR8 GEL - FLEX GEL SET", "aliases": [], "price": 35, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D AURORA GEL SET", "excel_name": "GR8 GEL - 4D AURORA GEL SET", "aliases": [], "price": 33, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE CLEAR REFILL 8OZ/250ML", "excel_name": "GR8 GEL - FLEX BASE CLEAR REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN REFILL 8OZ/250ML", "excel_name": "GR8 GEL - FLEX BUILT-IN REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR REFILL 8OZ/250ML", "excel_name": "GR8 GEL - BUILDER GEL JAR REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - ALL IN ONE REFILL 8OZ/250ML", "excel_name": "GR8 GEL - ALL IN ONE REFILL 8OZ/250ML", "aliases": [], "price": 40, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - TOP COAT REFILL SET 8OZ/250ML", "excel_name": "GR8 GEL - TOP COAT REFILL SET 8OZ/250ML", "aliases": [], "price": 45, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MEGA X REFILL", "excel_name": "GR8 GEL - MEGA X REFILL", "aliases": [], "price": 40, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - SUPER WHITE REFILL", "excel_name": "GR8 GEL - SUPER WHITE REFILL", "aliases": [], "price": 28, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - SUPER BLACK REFILL", "excel_name": "GR8 GEL - SUPER BLACK REFILL", "aliases": [], "price": 25, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH TYPE 1", "excel_name": "GR8 GEL - GEL BRUSH TYPE 1", "aliases": [], "price": 5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH TYPE 2", "excel_name": "GR8 GEL - GEL BRUSH TYPE 2", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BUILDER BRUSH 1 HEAD", "excel_name": "GR8 GEL - GEL BUILDER BRUSH 1 HEAD", "aliases": [], "price": 5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH 2 HEAD", "excel_name": "GR8 GEL - GEL BRUSH 2 HEAD", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER FLAT & ROUND BRUSH", "excel_name": "GR8 GEL - BUILDER FLAT & ROUND BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER BRUSH & LINER", "excel_name": "GR8 GEL - BUILDER BRUSH & LINER", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DOUBLE LINER SHORT BRUSH", "excel_name": "GR8 GEL - DOUBLE LINER SHORT BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DOUBLE LONG LINER BRUSH", "excel_name": "GR8 GEL - DOUBLE LONG LINER BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - LINER BRUSH 2 HEADS", "excel_name": "GR8 GEL - LINER BRUSH 2 HEADS", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLOWER BRUSH 2 HEAD", "excel_name": "GR8 GEL - FLOWER BRUSH 2 HEAD", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FRENCH BRUSH 3 SIZES", "excel_name": "GR8 GEL - FRENCH BRUSH 3 SIZES", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - OMBRE & FLOWER", "excel_name": "GR8 GEL - OMBRE & FLOWER", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DAB BRUSH REGULAR", "excel_name": "GR8 GEL - DAB BRUSH REGULAR", "aliases": [], "price": 7, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DAB BRUSH KOLINSKY", "excel_name": "GR8 GEL - DAB BRUSH KOLINSKY", "aliases": [], "price": 8.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL SANDWICH FORMING TIPS", "excel_name": "GR8 GEL - DUAL SANDWICH FORMING TIPS", "aliases": [], "price": 8, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL TIPS 12 STYLES", "excel_name": "GR8 GEL - DUAL TIPS 12 STYLES", "aliases": [], "price": 7, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL TIPS 4 STYLES", "excel_name": "GR8 GEL - DUAL TIPS 4 STYLES", "aliases": [], "price": 8, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE BALL TOOL", "excel_name": "GR8 GEL - CATS EYE BALL TOOL", "aliases": [], "price": 1, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE RED TOOL", "excel_name": "GR8 GEL - CATS EYE RED TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE WOOD TOOL", "excel_name": "GR8 GEL - CATS EYE WOOD TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE FRENCH TOOL", "excel_name": "GR8 GEL - CATS EYE FRENCH TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - OMBRE SPONGE TOOL", "excel_name": "GR8 GEL - OMBRE SPONGE TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL BIT FOR CUTICLES", "excel_name": "GR8 GEL - NAIL BIT FOR CUTICLES", "aliases": [], "price": 13, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL BIT FOR LARGE REMOVALS", "excel_name": "GR8 GEL - NAIL BIT FOR LARGE REMOVALS", "aliases": [], "price": 14, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL FILES", "excel_name": "GR8 GEL - NAIL FILES", "aliases": [], "price": 18, "group": "BITS, FILES & CARE", "colors": "NAIL FILES", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - REMOVER GREEN", "excel_name": "GR8 GEL - REMOVER GREEN", "aliases": [], "price": 15, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - REMOVER BLACK", "excel_name": "GR8 GEL - REMOVER BLACK", "aliases": [], "price": 15, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CUTICLE OIL", "excel_name": "GR8 GEL - CUTICLE OIL", "aliases": [], "price": 1.75, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - LED GEL LAMP 128WATT", "excel_name": "GR8 GEL - LED GEL LAMP 128WATT", "aliases": [], "price": 95, "group": "LAMPS & MACHINES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL DRILL MACHINE", "excel_name": "GR8 GEL - NAIL DRILL MACHINE", "aliases": [], "price": 65, "group": "LAMPS & MACHINES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE GEL", "excel_name": "GR8 GEL - CATS EYE GEL", "aliases": [], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - C³ OPENSTOCK", "excel_name": "GR8 GEL - C3 SINGLE BOTTLES", "aliases": ["GR8 GEL - C3 OPENSTOCK", "C³ OPENSTOCK", "C3 OPENSTOCK", "GR8 GEL - C³ SINGLE BOTTLES", "GR8 GEL - C3 SINGLE BOTTLES", "C³ SINGLE BOTTLES", "C3 SINGLE BOTTLES"], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": "C3", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - SAMPLE COLOR CHART", "excel_name": "GR8 GEL - SAMPLE COLOR CHART", "aliases": ["SAMPLE COLOR CHART", "COLOR CHART", "SAMPLE COLOR CHARTS", "GR8 GEL - COLOR CHART"], "price": 0, "group": "SAMPLES (NO CHARGE)", "colors": null, "picker": "none", "extra_options": null, "no_charge": true}], "customers": []};
 const EF_RATES = {};
 const TEMPLATE_B64 = "";
-const APP_VERSION = "2026-12-06.1609";
+const APP_VERSION = "2026-12-06.1718";
 const FORMAT = "GR8-ORDER-1";
 const CL = {"name": "CLIENT DIRECT ORDER EAST", "filetag": "CLIENT DIRECT EAST", "prefix": "gr8c-east", "region": "east", "placeholder": false, "smsTo": "+17276788888", "smsPhrase": "NEW ORDER FROM ORDERING CLIENT", "email": "gr8gelinvoice@gmail.com"};
 const KEY = "gr8c-east-order-v1", KEY_CUST = "gr8c-east-customers-v1", KEY_SENT = "gr8c-east-sent-v1", KEY_LOG = "gr8c-east-log-v1", KEY_PROFILE = "gr8c-east-profile-v1";
@@ -848,6 +863,10 @@ ordersBtn:"ORDERS",back:"Back",backup:"Backup",importLog:"Import",backupOk:"Back
 
 Object.assign(VI,{preparing:"ĐANG LÀM HÓA ĐƠN…",sendHint:"Tiếp theo: Tin nhắn mở kèm hình 8K. Số điện thoại đã được copy.",sendHintMany:"Tiếp theo: Tin nhắn mở kèm các hình 8K. Số điện thoại đã được copy.",how2short:"Bấm GỬI EMAIL → chọn <b>Gmail</b> → dán <b>gr8gelinvoice@gmail.com</b> (đã copy) → bấm <b>Gửi</b>. File PDF được đính kèm.",howFallbackText:"Điện thoại này không gửi file trực tiếp được. Hình 8K đã được lưu vào Tải xuống (Downloads). Trong tin nhắn, bấm đính kèm (+ hoặc 📎) và chỉ chọn file JPEG đó.",howFallbackTextMany:"Điện thoại này không gửi file trực tiếp được. Các hình 8K đã được lưu vào Tải xuống (Downloads). Trong tin nhắn, bấm đính kèm (+ hoặc 📎) và chỉ chọn các file JPEG đó.",howFallbackEmail:"File PDF đã được lưu vào Tải xuống (Downloads). Trong email, bấm đính kèm (+ hoặc 📎) và chỉ chọn file PDF đó.",howFallbackCombo:"Hình 8K đang ở Tải xuống — chỉ đính kèm file JPEG đó vào tin nhắn. Sau đó bấm GỬI EMAIL; file PDF sẽ được lưu vào Tải xuống. Chỉ đính kèm file PDF đó vào email.",howFallbackComboMany:"Các hình 8K đang ở Tải xuống — chỉ đính kèm các file JPEG đó vào tin nhắn. Sau đó bấm GỬI EMAIL; file PDF sẽ được lưu vào Tải xuống. Chỉ đính kèm file PDF đó vào email.",savePdf:"Lưu PDF vào điện thoại",resendTextHint:"Gửi kèm hình 8K thôi (không có PDF).",resendEmailHint:"Gửi kèm file PDF thôi (không có hình).",emailFile:"File PDF đính kèm:",alreadyEmailed:"Đã gửi email rồi",sentToast:"Đã gửi ✓",resend:"Gửi lại",resendLast:"Gửi lại đơn vừa rồi",close:"Đóng",
 ordersBtn:"LỊCH SỬ ĐƠN",back:"Quay lại",backup:"Sao lưu",importLog:"Nhập vào",backupOk:"File sao lưu đã sẵn sàng.",importOk:"Đã nhập {n} đơn.",importSkip:"Bỏ qua {n} đơn đã có trong nhật ký.",importBad:"File này không phải bản sao lưu đơn GR8.",logEmpty:"Chưa có đơn đã lưu. Sau khi gửi đơn, đơn sẽ hiện ở đây.",logHint:"Nhật ký này chỉ lưu trên điện thoại này. Hãy Sao lưu để không bị mất.",clients:"Khách hàng",ohOrders:"Đơn hàng",ohCount:"{n} đơn",ohCountOne:"{n} đơn",ohLast:"Gần nhất",ohLifetime:"Tổng",editedTo:"Đã sửa → thay bằng {n}",editedFrom:"Sửa từ {n}",textSent:"Đã nhắn",emailSent:"Đã email",notYet:"Chưa gửi",editOrder:"SỬA ĐƠN",reorder:"ĐẶT LẠI",deleteOrder:"XÓA ĐƠN",deleteQ:"Xóa đơn này khỏi nhật ký? Không hoàn tác được.\n\nSố hóa đơn vẫn được giữ để không dùng lại.",deleteYes:"CÓ, XÓA",cancelEdit:"HỦY SỬA",cancelEditQ:"Hủy phần sửa này? Đơn gốc vẫn giữ nguyên.",editing:"Đang sửa {n}  →  sẽ gửi thành {m}",editingShort:"Đang sửa {n}",pickCustAfter:"Chưa chọn sẵn khách. Cô chọn khách nếu muốn, rồi gửi đơn.",logFull:"Không lưu được nhật ký (bộ nhớ đầy). Hãy Sao lưu, rồi xóa đơn cũ.",backupJson:"Đơn JSON",backupCsv:"Đơn CSV",shareText:"NHẮN HÌNH 8K",sharePdf:"EMAIL FILE PDF",savingInv:"Đang làm hóa đơn…",stubOrder:"Mục này chỉ có số hóa đơn (từ trước khi có nhật ký)."});
+Object.assign(EN,{wholeOnly:"Whole numbers only",rvContact:"Contact",rvTel:"Tel",rvEmail:"Email",rvAddress:"Address",rvShipTo:"Ship to",rvInvoice:"Invoice",rvDate:"Date",
+ rvItems:"Items",rvSubtotal:"Subtotal",rvDiscount:"Discount",rvShipping:"Shipping",rvTotal:"TOTAL",rvNotes:"Notes"});
+Object.assign(VI,{wholeOnly:"Chỉ nhập số nguyên",rvContact:"Người liên hệ",rvTel:"Điện thoại",rvEmail:"Email",rvAddress:"Địa chỉ",rvShipTo:"Giao tới",rvInvoice:"Hóa đơn",rvDate:"Ngày",
+ rvItems:"Sản phẩm",rvSubtotal:"Tạm tính",rvDiscount:"Giảm giá",rvShipping:"Vận chuyển",rvTotal:"TỔNG",rvNotes:"Ghi chú"});
 function applyLang(){
   document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t; if(!el.dataset.en) el.dataset.en=el.textContent; el.textContent = LANG==="vi"&&VI[k]?VI[k]:el.dataset.en;});
   { const lb=document.getElementById("btnLang"), vi=LANG==="vi";   // the button shows the flag of the language it switches TO
@@ -860,6 +879,7 @@ function applyLang(){
 const $ = id => document.getElementById(id);
 const PROD = Object.fromEntries(CAT.products.map(p=>[p.name,p]));
 CAT.products.forEach(p=>{ if(p.excel_name && p.excel_name!==p.name) PROD[p.excel_name]=p; });
+CAT.products.forEach(p=>(p.aliases||[]).forEach(a=>{ if(!(a in PROD)) PROD[a]=p; }));   // old spellings still find the product
 function excelName(n){return (PROD[n]||{}).excel_name||n}
 function foldC3(s){return String(s||"").replace(/³/g,"3")}
 
@@ -914,6 +934,10 @@ function shipInfo(netC){
   }
   return netC>=SHIP_FREE_C ? {ship:0,text:"N/C",mode:"nc",auto:true} : {ship:0,text:SHIP_INFORM,mode:"inform",auto:true};
 }
+function paintTotals(T){
+  $("sub").textContent=money(T.sub); showShip(T);
+  $("grand").textContent=money(T.grand); $("barTotal").textContent=money(T.grand); $("barCount").textContent=T.pcs; $("pcsv").textContent=T.pcs;
+}
 function showShip(T){ const e=$("shipv"); if(!e) return; e.textContent=T.shipText; e.classList.toggle("long",T.shipMode==="inform"); }
 function totals(){
   clientForce();
@@ -942,14 +966,26 @@ let ORDER_LOG=null;
 function orderLog(){
   if(ORDER_LOG) return ORDER_LOG;
   try{ ORDER_LOG=JSON.parse(localStorage.getItem(KEY_LOG)||"[]"); if(!Array.isArray(ORDER_LOG)) ORDER_LOG=[]; }catch(e){ ORDER_LOG=[]; }
+  // erased orders are removed forever: drop any old 'deleted' tombstones (their invoice number stays reserved, nothing else)
+  const gone=ORDER_LOG.filter(x=>x && x.deleted);
+  if(gone.length){ ORDER_LOG=ORDER_LOG.filter(x=>x && !x.deleted); try{ localStorage.setItem(KEY_LOG, JSON.stringify(ORDER_LOG)); }catch(e){}
+    gone.forEach(r=>reserveNumber(r)); }
   const have=new Set(ORDER_LOG.map(x=>x.invoice_number));
   sentLog().forEach(s=>{
-    if(s && s.invoice_number && !have.has(s.invoice_number)){
+    if(s && s.invoice_number && !s.erased && !have.has(s.invoice_number)){
       ORDER_LOG.push({invoice_number:s.invoice_number,code:s.code||"",date:s.date,invoice_seq:s.seq||1,stub:true,deleted:false,replaced_by:null,edited_from:null,text_sent:!!s.text_sent,email_sent:!!s.email_sent,customer:{name:"",contact:"",tel:"",email:"",address:"",city:"",state:"",zip:"",is_new:false},ship_to:{},shipping:"N/C",discount_percent:0,notes:"",lines:[],totals:{pieces:0,subtotal:0,shipping:0,discount:0,grand_total:0},submitted_at:s.date||""});
       have.add(s.invoice_number);
     }
   });
   return ORDER_LOG;
+}
+/* keeps ONLY the number (code, date, seq) of an erased order so the next invoice never reuses it; no customer / items / totals */
+function reserveNumber(r){
+  if(!r || !r.invoice_number) return;
+  const sl=sentLog(); const hit=sl.find(x=>x.invoice_number===r.invoice_number);
+  if(hit){ hit.erased=true; }
+  else sl.push({code:r.code||"",date:r.date,seq:r.invoice_seq||r.seq||1,invoice_number:r.invoice_number,erased:true});
+  saveSentLog(sl);
 }
 function persistLog(){
   try{ localStorage.setItem(KEY_LOG, JSON.stringify(orderLog())); }
@@ -1055,11 +1091,42 @@ function clearOf(v){const n=cnorm(v).replace(/\s/g,""); return n==="CLEAR"?CLEAR
 const ALLC=[]; // {v exact, sec}
 Object.keys(CAT.colorsets).forEach(k=>CAT.colorsets[k].forEach(v=>{ if(!isClearOpt(v)) ALLC.push({v,sec:k}); }));
 const CMAP={}; ALLC.forEach(o=>{ const n=cnorm(o.v); if(!(n in CMAP)) CMAP[n]=o.v; });
+Object.entries((CAT.renames&&CAT.renames.colors)||{}).forEach(([o,n])=>{ const k=cnorm(o); if(k && !(k in CMAP)) CMAP[k]=n; });   // old color spellings -> new
 function exactColor(v){ if(!v) return ""; const c=clearOf(v); if(c) return c; return CMAP[cnorm(v)] || String(v).toUpperCase().trim(); }
 function pickerOf(name){const p=PROD[name]||{}; if(p.picker && p.picker!=="fallback") return p.picker; if(p.colors) return "own"; if(/\bCLEAR\b/.test(name)) return "clear"; return "none";}
 function isClearProduct(name){return pickerOf(name)==="clear" || /\bCLEAR\b/.test(name);}
 function offersClear(name){const p=PROD[name]||{}; return isClearProduct(name) || p.colors==="D.A.B FUSION" || (p.extra_options||[]).some(clearOf);}
 function secTitle(k){return (CAT.color_headers[k]||k).replace(/\s+/g," ").trim()}
+/* A color is only allowed when the product's list calls for it (Michael, Dec 6): no list -> no color; CLEAR products ->
+   CLEAR / CLEAR PLUS+ only; own-list products -> a color from that list (old spellings are upgraded to the new ones). */
+function fixColor(product,color){
+  const raw=String(color||"").trim(); if(!raw) return "";
+  const p=PROD[product]||{}, mode=pickerOf(product);
+  if(mode==="none") return "";
+  const c=clearOf(raw);
+  if(mode==="clear") return c||"";
+  if(c) return offersClear(product)? c : "";
+  const list=CAT.colorsets[p.colors]||[];
+  const hit=list.find(v=>cnorm(v)===cnorm(raw)); if(hit) return hit;
+  const up=CMAP[cnorm(raw)]; return up && list.includes(up) ? up : "";
+}
+function canonProduct(n){ const p=PROD[n]; return p? p.name : n; }
+function canonLine(l){ const product=canonProduct(l.product); return Object.assign({},l,{product, color:fixColor(product,l.color)}); }
+if(S && Array.isArray(S.lines)) S.lines=S.lines.map(canonLine);   // saved in-progress order: new names / colors
+/* text cleaners (names: one space only; phones: 727-555-1234; money: digits + one dot, 2 decimals) */
+function cleanName(v){ return String(v||"").replace(/\s+/g," ").trim(); }
+function formatPhone(v){
+  const raw=String(v||"").replace(/\s+/g," ").trim(); if(!raw) return "";
+  if(!/^[\d\s().\-+]+$/.test(raw)) return raw;
+  let d=raw.replace(/\D/g,""); if(d.length===11 && d[0]==="1") d=d.slice(1);
+  return d.length===10 ? d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6) : raw;
+}
+function cleanMoneyText(v,max){
+  let x=String(v||"").replace(/[^0-9.]/g,""); const k=x.indexOf(".");
+  if(k>=0) x=x.slice(0,k+1)+x.slice(k+1).replace(/\./g,"").slice(0,2);
+  if(max!=null && (parseFloat(x)||0)>max) x=String(max);
+  return x;
+}
 function colorCell(l,i){
   const mode=pickerOf(l.product);
   const canPick=mode==="own"||mode==="clear";
@@ -1073,18 +1140,26 @@ function colorCell(l,i){
 }
 let CP=null;
 function hasOwnList(name){return pickerOf(name)==="own";}
+/* the heading line under the product name, only when it adds something (it used to repeat the product name) */
+function specOf(name){
+  const p=PROD[name]||{}; if(!(p.colors&&CAT.color_headers[p.colors])) return "";
+  const strip=x=>cnorm(foldC3(x)).replace(/^GR8 (GEL )?-? ?/,"").replace(/[^A-Z0-9]/g,"");
+  const a=strip(secTitle(p.colors)), b=strip(name);
+  return (a===b || a.includes(b) || b.includes(a)) ? "" : secTitle(p.colors);
+}
 function openPicker(i){
   const l=S.lines[i]; if(!l) return;
   const mode=pickerOf(l.product); if(mode!=="own"&&mode!=="clear") return;
   CP={i,sel:l.color?[l.color]:[],multi:false,q:""};
   $("cpTitle").textContent=l.product; const p=PROD[l.product]||{};
-  $("cpSpec").textContent=p.colors&&CAT.color_headers[p.colors]?secTitle(p.colors):(isClearProduct(l.product)?"":t("noList"));
-  $("cpSearch").value=""; $("cpSearch").placeholder=t("cpSearch"); $("cpType").value=""; $("cpType").placeholder=t("cpType"); $("cpMulti").checked=false;
-  $("cpick").classList.toggle("ownonly", pickerOf(l.product)==="own" || pickerOf(l.product)==="clear");
+  $("cpSpec").textContent=specOf(l.product) || (p.colors&&CAT.color_headers[p.colors]?"":(isClearProduct(l.product)?"":t("noList")));
+  $("cpSearch").value=""; $("cpSearch").placeholder=t("cpSearch"); $("cpMulti").checked=false;
+  $("cpick").classList.toggle("clearonly", mode==="clear");   // CLEAR-only: two big buttons, no search, no multi-pick
+  toastOff(); document.body.classList.add("cp-open");
   drawPicker(); $("cpick").classList.add("on"); document.body.style.overflow="hidden"; $("cpList").scrollTop=0;
   history.pushState({cp:1},""); 
 }
-function closePicker(fromPop){ if(!CP) return; CP=null; $("cpick").classList.remove("on"); document.body.style.overflow=""; if(!fromPop && history.state&&history.state.cp) history.back(); }
+function closePicker(fromPop){ if(!CP) return; CP=null; document.body.classList.remove("cp-open"); $("cpick").classList.remove("on"); document.body.style.overflow=""; if(!fromPop && history.state&&history.state.cp) history.back(); }
 window.addEventListener("popstate",()=>{ if(CP) closePicker(true); });
 function cpMatch(v){ const q=CP.q; if(!q) return true; const n=cnorm(v);
   if(/^#?\d+$/.test(q)){ const m=n.match(/^#?0*(\d+)\b/); return !!m && m[1]===String(parseInt(q.replace("#",""))); }
@@ -1105,7 +1180,7 @@ function drawPicker(){
       if(c.length) h+=`<h4>${esc(t("clearType"))}</h4><div class="gr clr">${c.map(v=>cpBtn(v,true)).join("")}</div>`;
     }
     const ownOpts=(CAT.colorsets[p.colors]||[]).filter(v=>!isClearOpt(v)&&cpMatch(v));
-    if(ownOpts.length) h+=`<h4>${esc(t("forThis"))}<small>${esc(secTitle(p.colors))}</small></h4><div class="gr">${ownOpts.map(v=>cpBtn(v)).join("")}</div>`;
+    if(ownOpts.length) h+=`<h4>${esc(t("forThis"))}</h4><div class="gr">${ownOpts.map(v=>cpBtn(v)).join("")}</div>`;
     const extra=CP.sel.filter(v=>v && !clearOf(v) && !(CAT.colorsets[p.colors]||[]).some(x=>cnorm(x)===cnorm(v)));
     if(extra.length) h+=`<h4>Current</h4><div class="gr">${extra.map(v=>cpBtn(v)).join("")}</div>`;
   }
@@ -1114,8 +1189,8 @@ function drawPicker(){
 function applyPicked(vals){
   const i=CP.i, l=S.lines[i]; vals=vals.filter((v,k)=>v!==undefined && vals.indexOf(v)===k);
   if(!vals.length){ l.color=""; }
-  else { l.color=vals[0]; const add=vals.slice(1).map(v=>({product:l.product,color:v,qty:l.qty,price:l.price})); S.lines.splice(i+1,0,...add); if(add.length) toast(`+${add.length} ${t("added")}`,1800); }
-  closePicker(); render(); save();
+  else { l.color=vals[0]; const add=vals.slice(1).map(v=>({product:l.product,color:v,qty:l.qty,price:l.price})); S.lines.splice(i+1,0,...add); }
+  closePicker(); render(); save(); if(vals.length>1) toast(`+${vals.length-1} ${t("added")}`,1400);
 }
 $("cpList").addEventListener("click",e=>{ const b=e.target.closest(".cpi"); if(!b||!CP) return; const v=b.dataset.v;
   if(!CP.multi){ applyPicked([v]); return; }
@@ -1123,10 +1198,6 @@ $("cpList").addEventListener("click",e=>{ const b=e.target.closest(".cpi"); if(!
 $("cpSearch").addEventListener("input",e=>{ CP.q=cnorm(e.target.value); drawPicker(); });
 $("cpMulti").addEventListener("change",e=>{ CP.multi=e.target.checked; });
 $("cpDone").addEventListener("click",()=>{ if(!CP) return; if(CP.multi) applyPicked(CP.sel.slice()); else closePicker(); });
-$("cpNone").addEventListener("click",()=>{ if(CP) applyPicked([]); });
-function useTyped(){ const v=exactColor($("cpType").value); if(!v||!CP) return; if(CP.multi){ if(!CP.sel.includes(v)) CP.sel.push(v); $("cpType").value=""; drawPicker(); } else applyPicked([v]); }
-$("cpUse").addEventListener("click",useTyped);
-$("cpType").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); useTyped(); } });
 $("cpick").addEventListener("click",e=>{ if(e.target.dataset.cp==="close") closePicker(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&CP) closePicker(); });
 function needsChoice(l){ if(!((parseInt(l.qty)||0)>0)) return false; const m=pickerOf(l.product);
@@ -1169,10 +1240,7 @@ function render(){
   $("lines").innerHTML=h;
   if(actKey){const el=$("lines").querySelector(`[data-i="${actKey.split(":")[0]}"][data-f="${actKey.split(":")[1]}"]`); if(el){el.focus(); try{el.setSelectionRange(selStart,selStart)}catch(e){}}}
   // totals
-  $("sub").textContent=money(T.sub);
-  showShip(T);
-  $("grand").textContent=money(T.grand);
-  $("barTotal").textContent=money(T.grand); $("barCount").textContent=T.pcs; $("tabCount").textContent=S.lines.length; $("pcsv").textContent=T.pcs;
+  paintTotals(T); $("tabCount").textContent=S.lines.length;
   // red "choose a color" banner (only after Submit found missing choices); clears itself once all are filled
   const miss=missingChoices();
   if(MISS_ON && !miss.length){ MISS_ON=false; toast(t("allChosen"),1800); }
@@ -1191,14 +1259,14 @@ function addProduct(name){
   const tile=[...document.querySelectorAll(".tile")].find(x=>x.dataset.n===name); if(tile){tile.classList.remove("flash");void tile.offsetWidth;tile.classList.add("flash")}
 }
 function toastOff(){const e=$("toast"); e.classList.remove("on","act"); clearTimeout(toast._t);}
-function toast(m,ms=1600){const e=$("toast"); e.replaceChildren(document.createTextNode(m)); e.classList.add("on"); e.classList.remove("act"); clearTimeout(toast._t); toast._t=setTimeout(()=>e.classList.remove("on","act"),ms)}
+function toast(m,ms=1200){const e=$("toast"); e.replaceChildren(document.createTextNode(m)); e.classList.add("on"); e.classList.remove("act"); clearTimeout(toast._t); toast._t=setTimeout(()=>e.classList.remove("on","act"),ms)}
 function toastAct(m,label,fn,ms=12000){const e=$("toast"); e.replaceChildren(); const sp=document.createElement("span"); sp.textContent=m; const b=document.createElement("button"); b.type="button"; b.textContent=label; b.addEventListener("click",ev=>{ev.stopPropagation(); e.classList.remove("on","act"); clearTimeout(toast._t); fn();}); e.append(sp,b); e.classList.add("on","act"); clearTimeout(toast._t); toast._t=setTimeout(()=>e.classList.remove("on","act"),ms)}
 function confirmBox(msg, yes, no, danger){
   return new Promise(res=>{const d=document.createElement("div"); d.className="dlg";
-    d.innerHTML=`<div class="in"><p>${esc(msg)}</p><div class="btns"><button class="tbtn" data-a="0">${esc(no||t("no"))}</button><button class="tbtn ${danger?"danger":"y"}" data-a="1">${esc(yes||t("yes"))}</button></div></div>`;
+    d.innerHTML=`<div class="in"><p>${esc(msg)}</p><div class="btns">${no===false?"":`<button class="tbtn" data-a="0">${esc(no||t("no"))}</button>`}<button class="tbtn ${danger?"danger":"y"}" data-a="1">${esc(yes||t("yes"))}</button></div></div>`;
     d.addEventListener("click",e=>{const a=e.target.dataset.a; if(a!==undefined){d.remove();res(a==="1")}}); document.body.appendChild(d);});
 }
-function info(msg){return confirmBox(msg,"OK","✕")}
+function info(msg){return confirmBox(msg,"OK",false)}
 
 /* Only the yellow + adds (Michael, Dec 6): tapping the name / row does nothing, and a + touch that turned
    into a scroll (finger moved > 10px, the page or list scrolled, or the browser cancelled the touch) is ignored. */
@@ -1230,12 +1298,19 @@ $("lines").addEventListener("click",async e=>{
 });
 $("lines").addEventListener("input",e=>{
   const el=e.target; if(!el.dataset.f) return; const l=S.lines[el.dataset.i];
-  if(el.dataset.f==="qty"){el.value=el.value.replace(/[^0-9]/g,""); l.qty=el.value===""?"":parseInt(el.value);}
+  if(el.dataset.f==="qty"){ let raw=el.value; if(/[.,]/.test(raw)){ raw=raw.split(/[.,]/)[0]; toast(t("wholeOnly"),1600); }   // 2.5 -> 2 (never 25)
+    el.value=raw.replace(/[^0-9]/g,""); l.qty=el.value===""?"":parseInt(el.value,10);}
   else if(el.dataset.f==="price"){el.value=el.value.replace(/[^0-9.]/g,""); l.price=el.value;}
   else if(el.dataset.f==="color"){ l.color=el.value.toUpperCase(); }
   const T=totals(); const row=el.closest(".tr"); if(row) row.querySelector(".ct").textContent=money((parseInt(l.qty)||0)*cents(l.price));
-  $("sub").textContent=money(T.sub); $("grand").textContent=money(T.grand); $("barTotal").textContent=money(T.grand); $("barCount").textContent=T.pcs; showShip(T); save();
+  paintTotals(T); save();
 });
+$("lines").addEventListener("beforeinput",e=>{ const el=e.target; if(!(el.dataset&&el.dataset.f==="qty")||!e.data) return;
+  if(e.data.length===1 && /[^0-9]/.test(e.data)){ e.preventDefault(); if(/[.,]/.test(e.data)) toast(t("wholeOnly"),1600); } });   // a multi-character insert (paste / autofill) is cleaned by the input handler: 2.5 -> 2
+$("lines").addEventListener("paste",e=>{ const el=e.target; if(!(el.dataset&&el.dataset.f==="qty")) return;
+  const txt=(e.clipboardData&&e.clipboardData.getData("text"))||""; if(!/[^0-9]/.test(txt)) return; e.preventDefault();
+  const m=txt.match(/^\s*(\d+)/); if(/[.,]/.test(txt)) toast(t("wholeOnly"),1600);
+  if(m){ const a=el.selectionStart, b=el.selectionEnd; el.value=el.value.slice(0,a)+m[1]+el.value.slice(b); el.dispatchEvent(new Event("input",{bubbles:true})); } });
 $("lines").addEventListener("change",e=>{ const el=e.target; if(!el.dataset.f) return; const l=S.lines[el.dataset.i]; const row=el.closest(".tr");
   // no full re-render here: the next field may already have focus (phone keyboards)
   if(el.dataset.f==="price"){ if(el.value===""){ l.price=(PROD[l.product]||{}).price||0; el.value=l.price; } row.querySelector(".cp .pv").textContent=money(cents(l.price)); }
@@ -1244,7 +1319,8 @@ $("lines").addEventListener("change",e=>{ const el=e.target; if(!el.dataset.f) r
   save(); });
 function emptyCust(){return {name:"",contact:"",tel:"",email:"",address:"",city:"",state:"",zip:"",is_new:true};}
 function applyCustomer(c){
-  const rec=Object.assign(emptyCust(), c||{}, {name:((c&&c.name)||"").trim().toUpperCase(), is_new:!isBuiltIn((c&&c.name)||"")});
+  const rec=Object.assign(emptyCust(), c||{}, {name:cleanName((c&&c.name)||"").toUpperCase(), is_new:!isBuiltIn((c&&c.name)||"")});
+  rec.contact=cleanName(rec.contact).toUpperCase(); rec.tel=formatPhone(rec.tel);
   rec.address=fullAddress(rec)||rec.address;
   rec.state=(rec.state||stateOf(rec)||"").toUpperCase();
   S.customer=rec; S.code=custCode(rec.name, rec);
@@ -1264,9 +1340,9 @@ function openNewCust(editName){
 }
 function closeNewCust(){ $("ncust").classList.remove("on"); document.body.style.overflow=""; NC_EDIT=null; }
 function readNCust(){
-  return {name:$("ncName").value.trim().toUpperCase(), contact:$("ncContact").value.trim().toUpperCase(),
-    tel:$("ncTel").value.trim(), email:$("ncEmail").value.trim(), address:$("ncAddr").value.trim().toUpperCase(),
-    city:$("ncCity").value.trim().toUpperCase(), state:$("ncState").value.trim().toUpperCase(), zip:$("ncZip").value.trim()};
+  return {name:cleanName($("ncName").value).toUpperCase(), contact:cleanName($("ncContact").value).toUpperCase(),
+    tel:formatPhone($("ncTel").value), email:$("ncEmail").value.trim(), address:cleanName($("ncAddr").value).toUpperCase(),
+    city:cleanName($("ncCity").value).toUpperCase(), state:$("ncState").value.trim().toUpperCase(), zip:$("ncZip").value.trim()};
 }
 async function saveNCust(){
   const rec=readNCust();
@@ -1298,8 +1374,12 @@ $("ncust").addEventListener("click",e=>{ if(e.target.dataset.nc==="close") close
 $("ncState").addEventListener("input",e=>{ e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,2); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("ncust").classList.contains("on")){ e.preventDefault(); closeNewCust(); }});
 [["custTel","tel"],["custEmail","email"],["custAddr","address"]].forEach(([id,f])=>$(id).addEventListener("input",e=>{S.customer[f]= f==="email"? e.target.value : e.target.value.toUpperCase(); if(f==="address"&&!isBuiltIn(S.customer.name)) S.code=custCode(S.customer.name,S.customer); $("invNo").textContent=invNo(); $("invNo").classList.toggle("incomplete", !invComplete() && !!(S.customer.name||"").trim()); save();}));
-[["custTel","tel"],["custAddr","address"]].forEach(([id])=>$(id).addEventListener("change",render));
+$("custTel").addEventListener("change",()=>{ S.customer.tel=formatPhone(S.customer.tel); render(); });
+$("custAddr").addEventListener("change",()=>{ S.customer.address=cleanName(S.customer.address); render(); });
 [["shipName","name"],["shipAddr","address"],["shipTel","tel"]].forEach(([id,f])=>$(id).addEventListener("input",e=>{S.ship_to[f]=e.target.value.toUpperCase(); save();}));
+[["shipName","name"],["shipAddr","address"]].forEach(([id,f])=>$(id).addEventListener("change",e=>{ S.ship_to[f]=cleanName(e.target.value).toUpperCase(); e.target.value=S.ship_to[f]; save(); }));
+$("shipTel").addEventListener("change",e=>{ S.ship_to.tel=formatPhone(e.target.value); e.target.value=S.ship_to.tel; save(); });
+$("ncTel").addEventListener("change",e=>{ e.target.value=formatPhone(e.target.value); });
 $("btnShipTo").addEventListener("click",()=>$("shipBox").classList.toggle("hidden"));
 $("invDate").addEventListener("change",e=>{S.date=e.target.value||today(); if(!S.logged){ S.inv_override=false; syncSeqFromLog(); } render();});
 ["n1","n2","n3","n4"].forEach((id,k)=>$(id).addEventListener("input",e=>{S.notes[k]=e.target.value; $("pv"+id).textContent=e.target.value.toUpperCase(); save();}));
@@ -1308,7 +1388,7 @@ $("btnLang").addEventListener("click",()=>{LANG= LANG==="vi"?"en":"vi"; localSto
 /* language button lives in its own row under the header (full width on narrow screens, right-aligned on wide ones) */
 function setTopHeight(){ const e=$("top"); if(e) document.documentElement.style.setProperty("--tophh", e.offsetHeight+"px"); }
 setTopHeight(); window.addEventListener("resize",setTopHeight); if(window.ResizeObserver) new ResizeObserver(setTopHeight).observe($("top"));
-function setTab(x){document.body.classList.toggle("tab-cat",x==="cat"); document.body.classList.toggle("tab-ord",x==="ord"); $("tabCat").classList.toggle("on",x==="cat"); $("tabOrd").classList.toggle("on",x==="ord"); window.scrollTo(0,0);}
+function setTab(x){toastOff(); document.body.classList.toggle("tab-cat",x==="cat"); document.body.classList.toggle("tab-ord",x==="ord"); $("tabCat").classList.toggle("on",x==="cat"); $("tabOrd").classList.toggle("on",x==="ord"); window.scrollTo(0,0);}
 $("tabCat").addEventListener("click",()=>setTab("cat")); $("tabOrd").addEventListener("click",()=>setTab("ord"));
 ["btnPrint","btnPrint3"].forEach(id=>$(id).addEventListener("click",()=>{render(); window.print();}));
 ["btnSend","btnSend2"].forEach(id=>$(id).addEventListener("click",sendSms));
@@ -1366,15 +1446,15 @@ document.addEventListener("contextmenu",e=>{ if(e.target.closest(".tile")) e.pre
 function slug(s){return (s||"CUSTOMER").toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function buildOrder(){
   const T=totals(); const d=S.date.split("-"); const mmddyy=d[1]+d[2]+d[0].slice(2);
-  const lines=S.lines.filter(l=>(parseInt(l.qty)||0)>0).map(l=>({product:l.product,color:exactColor(l.color||""),qty:parseInt(l.qty),price:Number(fmtNum(num(l.price))),
+  const lines=S.lines.filter(l=>(parseInt(l.qty)||0)>0).map(l=>({product:l.product,color:fixColor(l.product,l.color),qty:parseInt(l.qty),price:Number(fmtNum(num(l.price))),
      list_price:(PROD[l.product]||{}).price??null,group:(PROD[l.product]||{}).group||"OTHER",no_charge:!!(PROD[l.product]||{}).no_charge}));
   const c=S.customer; const addr=fullAddress(c)||(c.address||"").trim();
   const code=S.code||custCode(c.name,c);
   return {format:FORMAT, app_version:APP_VERSION, order_id:`ORDER-${slug(c.name)}-${mmddyy}`, created:new Date().toISOString(), date:S.date,
     code, invoice_number:invNo(), invoice_number_preview:invNo(), invoice_seq:currentSeq(),
-    customer:{name:(c.name||"").trim().toUpperCase(),contact:(c.contact||"").trim().toUpperCase(),tel:(c.tel||"").trim(),email:(c.email||"").trim(),
+    customer:{name:cleanName(c.name).toUpperCase(),contact:cleanName(c.contact).toUpperCase(),tel:formatPhone(c.tel),email:(c.email||"").trim(),
       address:addr,city:(c.city||"").trim().toUpperCase(),state:(c.state||stateOf(c)||"").toUpperCase(),zip:(c.zip||"").trim(),is_new:false},
-    ship_to:{name:S.ship_to.name.trim(),address:S.ship_to.address.trim(),tel:S.ship_to.tel.trim()},
+    ship_to:{name:cleanName(S.ship_to.name),address:cleanName(S.ship_to.address),tel:formatPhone(S.ship_to.tel)},
     shipping: T.ship? Number(fmtNum(T.ship/100)) : T.shipText, discount_percent: num(S.discount_percent)||0,
     notes:S.notes.filter(x=>x.trim()).join("\n"), lines,
     totals:{pieces:T.pcs, subtotal:T.sub/100, shipping:T.ship/100, discount:T.disc/100, grand_total:T.grand/100}, edited_from:S.editing_from||""};
@@ -1497,16 +1577,16 @@ function openReview(){
   let h=`<h1>${esc(t("review"))}</h1>`;
   if(issues.length){ h+=`<ul class="issues">${issues.map(x=>`<li>${esc(x.msg)}</li>`).join("")}</ul>`; }
   h+=`<h2></h2><div class="rv"><b>${esc(c.name||"—")}</b>${c.is_new?` <span class="tag">${esc(t("newCustTag"))}</span>`:""}</div>`;
-  if(c.contact) h+=`<div class="rv"><span class="k">Contact</span> ${esc(c.contact)}</div>`;
-  if(c.tel) h+=`<div class="rv"><span class="k">Tel</span> ${esc(c.tel)}</div>`;
-  if(c.email) h+=`<div class="rv"><span class="k">Email</span> ${esc(c.email)}</div>`;
-  if(addr) h+=`<div class="rv"><span class="k">Address</span> ${esc(addr)}</div>`;
+  if(c.contact) h+=`<div class="rv"><span class="k">${esc(t("rvContact"))}</span> ${esc(c.contact)}</div>`;
+  if(c.tel) h+=`<div class="rv"><span class="k">${esc(t("rvTel"))}</span> ${esc(c.tel)}</div>`;
+  if(c.email) h+=`<div class="rv"><span class="k">${esc(t("rvEmail"))}</span> ${esc(c.email)}</div>`;
+  if(addr) h+=`<div class="rv"><span class="k">${esc(t("rvAddress"))}</span> ${esc(addr)}</div>`;
   const st=S.ship_to||{};
-  if(st.address||st.name) h+=`<div class="rv"><span class="k">Ship to</span> ${esc([st.name,st.address,st.tel].filter(Boolean).join(", "))}</div>`;
-  h+=`<div class="rv"><span class="k">Invoice</span> <b>${esc(invNo())}</b></div>`;
+  if(st.address||st.name) h+=`<div class="rv"><span class="k">${esc(t("rvShipTo"))}</span> ${esc([st.name,st.address,st.tel].filter(Boolean).join(", "))}</div>`;
+  h+=`<div class="rv"><span class="k">${esc(t("rvInvoice"))}</span> <b>${esc(invNo())}</b></div>`;
   const d=(S.date||"").split("-");
-  h+=`<div class="rv"><span class="k">Date</span> ${d.length===3?(+d[1])+"/"+d[2]+"/"+d[0]:esc(S.date)}</div>`;
-  h+=`<h2>Items</h2>`;
+  h+=`<div class="rv"><span class="k">${esc(t("rvDate"))}</span> ${d.length===3?(+d[1])+"/"+d[2]+"/"+d[0]:esc(S.date)}</div>`;
+  h+=`<h2>${esc(t("rvItems"))}</h2>`;
   grouped().forEach(G=>{
     G.idx.forEach(i=>{
       const l=S.lines[i]; if(!(parseInt(l.qty)||0)) return;
@@ -1516,12 +1596,12 @@ function openReview(){
       h+=`<button type="button" class="rline${bad?" bad":""}" data-jump="${i}"><b>${esc(l.product)}</b>${l.color?" · "+esc(l.color):(nc?" · "+esc(t("noCharge")):"")}<br>${esc(l.qty)} × ${money(cents(l.price))}<span class="tot">${money(tot)}</span></button>`;
     });
   });
-  h+=`<div class="rv">${T.pcs} ${esc(t("items")||"pcs")} · Subtotal ${money(T.sub)}</div>`;
-  if(T.disc) h+=`<div class="rv">Discount ${esc(S.discount_percent)}% ${money(T.disc)}</div>`;
-  h+=`<div class="rv">Shipping ${esc(T.shipText)}</div>`;
-  h+=`<div class="bigtotal">TOTAL ${money(T.grand)}</div>`;
+  h+=`<div class="rv">${T.pcs} ${esc(t("items")||"pcs")} · ${esc(t("rvSubtotal"))} ${money(T.sub)}</div>`;
+  if(T.disc) h+=`<div class="rv">${esc(t("rvDiscount"))} ${esc(S.discount_percent)}% ${money(T.disc)}</div>`;
+  h+=`<div class="rv">${esc(t("rvShipping"))} ${esc(T.shipText)}</div>`;
+  h+=`<div class="bigtotal">${esc(t("rvTotal"))} ${money(T.grand)}</div>`;
   const notes=(S.notes||[]).map(x=>x.trim()).filter(Boolean);
-  if(notes.length){ h+=`<h2>Notes</h2>`+notes.map((n,i)=>`<div class="rv">${i+1}. ${esc(n)}</div>`).join(""); }
+  if(notes.length){ h+=`<h2>${esc(t("rvNotes"))}</h2>`+notes.map((n,i)=>`<div class="rv">${i+1}. ${esc(n)}</div>`).join(""); }
   $("rvBody").innerHTML=h;
   $("btnLooksGood").dataset.blocked=issues.length?"1":"";
   $("btnLooksGood").disabled=issues.length>0;
@@ -1774,6 +1854,9 @@ $("btnResendClose").addEventListener("click",closeSflow);
 /* ---------------- saved order log / history / edit ---------------- */
 let EDIT_SNAP=null;
 let OH={view:"clients", clientKey:"", rec:null, filter:""};
+/* time of day on THIS device (the stored value is UTC): "4:33 PM" */
+function dispTime(iso){ const d=new Date(iso); if(isNaN(d)) return ""; return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).replace(/[\u202f\u00a0]/g," "); }
+function refExists(inv){ return orderLog().some(x=>x.invoice_number===inv && !x.deleted); }
 function dispDate(iso){ const d=(iso||"").slice(0,10).split("-"); return d.length===3 ? (+d[1])+"/"+d[2]+"/"+d[0] : (iso||""); }
 function tf(key, map){ let s=t(key); Object.keys(map||{}).forEach(k=>{ s=s.replace("{"+k+"}", map[k]); }); return s; }
 function clientKeyOf(rec){ const n=(rec.customer&&rec.customer.name||"").trim().toUpperCase()||"(no name)"; return n+"\t"+(rec.code||""); }
@@ -1835,8 +1918,8 @@ function renderOhist(){
     list.forEach(o=>{
       const tot=(o.totals&&o.totals.grand_total)||0, pcs=(o.totals&&o.totals.pieces)||0;
       let mark="";
-      if(o.replaced_by) mark=`<span class="ohmark">${esc(tf("editedTo",{n:o.replaced_by}))}</span>`;
-      else if(o.edited_from) mark=`<span class="ohmark">${esc(tf("editedFrom",{n:o.edited_from}))}</span>`;
+      if(o.replaced_by && refExists(o.replaced_by)) mark=`<span class="ohmark">${esc(tf("editedTo",{n:o.replaced_by}))}</span>`;
+      else if(o.edited_from && refExists(o.edited_from)) mark=`<span class="ohmark">${esc(tf("editedFrom",{n:o.edited_from}))}</span>`;
       h+=`<div class="ohrow"><button type="button" class="ohcard" data-ohi="${esc(o.invoice_number)}"><span class="tot">${esc(m2(tot))}</span><b>${esc(o.invoice_number)}</b><div class="meta">${esc(dispDate(o.date))} · ${esc(pcs)} ${esc(t("items")||"pcs")}</div>${mark}</button><button type="button" class="ohtrash" data-ohdel="${esc(o.invoice_number)}" aria-label="${esc(t("deleteOrder"))}" title="${esc(t("deleteOrder"))}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></svg></button></div>`;
     });
     body.innerHTML=h;
@@ -1852,22 +1935,22 @@ function renderOhist(){
   if(c.tel) h+=`<div>${esc(c.tel)}</div>`;
   if(c.email) h+=`<div>${esc(c.email)}</div>`;
   if(c.address) h+=`<div>${esc(c.address)}</div>`;
-  h+=`<div class="meta">${esc(dispDate(o.date))}${o.submitted_at? " · "+esc(o.submitted_at.replace("T"," ").slice(0,16)):""}</div>`;
-  if(o.replaced_by) h+=`<div class="ohmark">${esc(tf("editedTo",{n:o.replaced_by}))}</div>`;
-  if(o.edited_from) h+=`<div class="ohmark">${esc(tf("editedFrom",{n:o.edited_from}))}</div>`;
+  h+=`<div class="meta">${esc(dispDate(o.date))}${o.submitted_at&&dispTime(o.submitted_at)? " · "+esc(dispTime(o.submitted_at)):""}</div>`;
+  if(o.replaced_by && refExists(o.replaced_by)) h+=`<div class="ohmark">${esc(tf("editedTo",{n:o.replaced_by}))}</div>`;
+  if(o.edited_from && refExists(o.edited_from)) h+=`<div class="ohmark">${esc(tf("editedFrom",{n:o.edited_from}))}</div>`;
   h+=`<div class="meta">${esc(o.text_sent?t("textSent"):t("notYet"))} · ${esc(o.email_sent?t("emailSent"):t("notYet"))}</div>`;
   if(o.stub) h+=`<p class="ohmark">${esc(t("stubOrder"))}</p>`;
-  h+=`<h2>Items</h2>`;
+  h+=`<h2>${esc(t("rvItems"))}</h2>`;
   (o.lines||[]).forEach(l=>{
     const tot=(parseInt(l.qty)||0)*Number(l.price||0);
-    h+=`<div class="rline"><b>${esc(l.product)}</b>${l.color?" · "+esc(l.color):(l.no_charge?" · "+esc(t("noCharge")):"")}<br>${esc(l.qty)} × ${esc(m2(l.price))}<span class="tot">${esc(m2(tot))}</span></div>`;
+    h+=`<div class="rline"><span class="tot">${esc(m2(tot))}</span><b>${esc(l.product)}</b>${l.color?" · "+esc(l.color):(l.no_charge?" · "+esc(t("noCharge")):"")}<br>${esc(l.qty)} × ${esc(m2(l.price))}</div>`;
   });
-  h+=`<div>${esc(T.pieces||0)} ${esc(t("items")||"pcs")} · Subtotal ${esc(m2(T.subtotal||0))}</div>`;
-  if(T.discount) h+=`<div>Discount ${esc(m2(T.discount))}</div>`;
-  h+=`<div>Shipping ${typeof o.shipping==="string" && !isFinite(parseFloat(o.shipping)) ? esc(o.shipping) : (T.shipping?esc(m2(T.shipping)):"N/C")}</div>`;
-  h+=`<div class="bigtotal">TOTAL ${esc(m2(T.grand_total||0))}</div>`;
+  h+=`<div>${esc(T.pieces||0)} ${esc(t("items")||"pcs")} · ${esc(t("rvSubtotal"))} ${esc(m2(T.subtotal||0))}</div>`;
+  if(T.discount) h+=`<div>${esc(t("rvDiscount"))} ${esc(m2(T.discount))}</div>`;
+  h+=`<div>${esc(t("rvShipping"))} ${typeof o.shipping==="string" && !isFinite(parseFloat(o.shipping)) ? esc(o.shipping) : (T.shipping?esc(m2(T.shipping)):"N/C")}</div>`;
+  h+=`<div class="bigtotal">${esc(t("rvTotal"))} ${esc(m2(T.grand_total||0))}</div>`;
   const notes=(o.notes||"").split("\n").map(x=>x.trim()).filter(Boolean);
-  if(notes.length){ h+=`<h2>Notes</h2>`+notes.map((n,i)=>`<div>${i+1}. ${esc(n)}</div>`).join(""); }
+  if(notes.length){ h+=`<h2>${esc(t("rvNotes"))}</h2>`+notes.map((n,i)=>`<div>${i+1}. ${esc(n)}</div>`).join(""); }
   h+=`</div><div class="ohacts">`;
   h+=`<button type="button" class="tbtn y" id="ohText" data-t="shareText">${esc(t("shareText"))}</button>`;
   h+=`<button type="button" class="tbtn y" id="ohEmail" data-t="sharePdf">${esc(t("sharePdf"))}</button>`;
@@ -1895,7 +1978,7 @@ $("ohBack").addEventListener("click",()=>{ OH.view=OH.view==="detail"?"orders":"
 $("ohClose").addEventListener("click",closeOrders);
 $("btnOrders").addEventListener("click",()=>{ OH.filter=""; openOrders("clients"); });
 function linesFromRec(rec){
-  return (rec.lines||[]).map(l=>({product:l.product,color:l.color||"",qty:l.qty,price:l.price, no_charge:!!l.no_charge}));
+  return (rec.lines||[]).map(l=>canonLine({product:l.product,color:l.color||"",qty:l.qty,price:l.price, no_charge:!!l.no_charge}));
 }
 function notesFromRec(rec){
   const a=(typeof rec.notes==="string"?rec.notes.split("\n"):(rec.notes||[])).map(x=>String(x||""));
@@ -1943,10 +2026,14 @@ async function deleteOrder(rec){
   if(!rec) return;
   toastOff();
   if(!(await confirmBox(rec.invoice_number+" - "+t("deleteQ"), t("deleteYes"), t("no"), true))) return;
-  // the record stays in the log flagged deleted (so its invoice number is never reused) but vanishes from lists and totals;
-  // an order that had been replaced by this one counts again
-  orderLog().forEach(x=>{ if(x.replaced_by===rec.invoice_number) x.replaced_by=null; });
-  patchLog(rec.invoice_number, {deleted:true});
+  // erased forever: the record is removed from storage (no 'deleted' copy is kept anywhere, not even in a backup); only its
+  // invoice NUMBER stays reserved so a number is never reused. An order that had been replaced by this one counts again,
+  // and an order that was edited from this one no longer points at it.
+  const inv=rec.invoice_number, log=orderLog();
+  log.forEach(x=>{ if(x.replaced_by===inv) x.replaced_by=null; if(x.edited_from===inv) x.edited_from=null; });
+  const k=log.findIndex(x=>x===rec || x.invoice_number===inv); if(k>=0) log.splice(k,1);
+  reserveNumber(rec);
+  persistLog();
   OH.rec=null; OH.view=(OH.view==="clients"||(OH.clientKey!=="*"&&!ordersForClient(OH.clientKey).length))?"clients":"orders"; renderOhist(); toast(t("deleteOrder"),2000);
 }
 $("ohBody").addEventListener("click",async e=>{
@@ -1960,18 +2047,18 @@ $("btnCancelEdit").addEventListener("click",cancelEdit);
 
 function csvEsc(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
 function logToCsv(list){
-  const head=["invoice_number","date","submitted_at","code","customer","tel","address","pieces","subtotal","shipping","discount","grand_total","text_sent","email_sent","edited_from","replaced_by","deleted","items"];
+  const head=["invoice_number","date","submitted_at","code","customer","tel","address","pieces","subtotal","shipping","discount","grand_total","text_sent","email_sent","edited_from","replaced_by","items"];
   const rows=list.map(o=>{
     const items=(o.lines||[]).map(l=>[l.product,l.color||"",l.qty,l.price].join(" | ")).join("; ");
     const T=o.totals||{}, c=o.customer||{};
-    return [o.invoice_number,o.date,o.submitted_at,o.code,c.name,c.tel,c.address,T.pieces,T.subtotal,o.shipping,T.discount,T.grand_total,o.text_sent,o.email_sent,o.edited_from||"",o.replaced_by||"",!!o.deleted,items].map(csvEsc).join(",");
+    return [o.invoice_number,o.date,o.submitted_at,o.code,c.name,c.tel,c.address,T.pieces,T.subtotal,o.shipping,T.discount,T.grand_total,o.text_sent,o.email_sent,o.edited_from||"",o.replaced_by||"",items].map(csvEsc).join(",");
   });
   return [head.join(","),...rows].join("\r\n");
 }
 async function backupLog(){
-  const list=orderLog();
+  const list=orderLog().filter(x=>!x.deleted);
   const day=today().split("-"); const stamp=(day[1]||"")+(day[2]||"")+(day[0]||"").slice(2);
-  const json=new File([JSON.stringify({format:"GR8-ORDER-LOG-1", exported:new Date().toISOString(), orders:list},null,2)],`GR8GEL -${CL.filetag}-BACKUP-${stamp}.json`,{type:"application/json"});
+  const json=new File([JSON.stringify({format:"GR8-ORDER-LOG-1", exported:new Date().toISOString(), orders:list.map(o=>{ const c=Object.assign({},o); delete c.deleted; return c; })},null,2)],`GR8GEL -${CL.filetag}-BACKUP-${stamp}.json`,{type:"application/json"});
   const csv=new File([logToCsv(list)],`GR8GEL -${CL.filetag}-BACKUP-${stamp}.csv`,{type:"text/csv"});
   const files=[json,csv];
   try{
@@ -1986,7 +2073,7 @@ function importLogData(obj){
   const have=new Set(orderLog().map(x=>x.invoice_number));
   let add=0, skip=0;
   arr.forEach(r=>{
-    if(!r || !r.invoice_number){ skip++; return; }
+    if(!r || !r.invoice_number || r.deleted){ skip++; return; }          // erased orders in an old backup are not brought back
     if(have.has(r.invoice_number)){ skip++; return; }
     orderLog().push(r); have.add(r.invoice_number); add++;
   });
@@ -1994,7 +2081,8 @@ function importLogData(obj){
   const sl=sentLog();
   arr.forEach(r=>{
     if(!r||!r.invoice_number) return;
-    if(!sl.some(x=>x.invoice_number===r.invoice_number)) sl.push({code:r.code||"",date:r.date,seq:r.invoice_seq||r.seq||1,invoice_number:r.invoice_number});
+    const ex=sl.find(x=>x.invoice_number===r.invoice_number); if(ex && ex.erased) delete ex.erased;
+    if(!ex) sl.push({code:r.code||"",date:r.date,seq:r.invoice_seq||r.seq||1,invoice_number:r.invoice_number});
   });
   saveSentLog(sl);
   return {add,skip,bad:false};
@@ -2116,7 +2204,8 @@ let MI_SHOW=false;
 function readMyInfo(){
   const v=id=>$(id).value.trim(), p={};
   Object.keys(MI_MAP).forEach(k=>{ p[k]=v(MI_MAP[k]); });
-  ["name","contact","address","city","state","ship_name","ship_addr"].forEach(k=>{ p[k]=p[k].toUpperCase(); });
+  ["name","contact","address","city","state","ship_name","ship_addr"].forEach(k=>{ p[k]=cleanName(p[k]).toUpperCase(); });
+  p.tel=formatPhone(p.tel); p.ship_tel=formatPhone(p.ship_tel);
   p.ship_diff=$("ncShipDiff").checked; return p;
 }
 function paintMyInfo(){
@@ -2231,7 +2320,7 @@ try{ if(sessionStorage.getItem('gr8c-east-last-sent')) $('resendLast').classList
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
   navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
-window.GR8={INV,startSendFlow,startPrebuild,resumeSend,finishAndFresh,resendLast,textFiles,emailFiles,orderLog,recordSubmitted,visibleOrders,clientsFromLog,ordersForClient,openOrders,closeOrders,startEdit,startReorder,cancelEdit,deleteOrder,backupLog,importLogData,patchLog,SF:()=>SF,LAST:()=>LAST_SENT,OH:()=>OH,missingChoices,needsChoice,showMissing,doText,doEmail,newOrderAfterSubmit,canShareFiles,addTapOk,MISS:()=>MISS_ON,exactColor,openPicker,missingClear,S:()=>S,addProduct,buildOrder,buildXlsx,totals,render,smsText,smsUrl,openNewCust,closeNewCust,invNo,custCode,invComplete,fullAddress,applyCustomer,openReview,closeReview,looksGood,orderIssues,nextSeq,sentLog,logSentOnce,mailtoUrl,emailSubject,prepareSubmit,currentSeq,showSflow,closeSflow,pickerOf,blank:()=>{S=blank();},setS:x=>{S=x;},pickers:()=>CAT.products.map(p=>({name:p.name,picker:p.picker,colors:p.colors||null,extra:p.extra_options||[]}))};
+window.GR8={fixColor,canonLine,canonProduct,formatPhone,cleanName,dispTime,cleanMoneyText,paintTotals,INV,startSendFlow,startPrebuild,resumeSend,finishAndFresh,resendLast,textFiles,emailFiles,orderLog,recordSubmitted,visibleOrders,clientsFromLog,ordersForClient,openOrders,closeOrders,startEdit,startReorder,cancelEdit,deleteOrder,backupLog,importLogData,patchLog,SF:()=>SF,LAST:()=>LAST_SENT,OH:()=>OH,missingChoices,needsChoice,showMissing,doText,doEmail,newOrderAfterSubmit,canShareFiles,addTapOk,MISS:()=>MISS_ON,exactColor,openPicker,missingClear,S:()=>S,addProduct,buildOrder,buildXlsx,totals,render,smsText,smsUrl,openNewCust,closeNewCust,invNo,custCode,invComplete,fullAddress,applyCustomer,openReview,closeReview,looksGood,orderIssues,nextSeq,sentLog,logSentOnce,mailtoUrl,emailSubject,prepareSubmit,currentSeq,showSflow,closeSflow,pickerOf,blank:()=>{S=blank();},setS:x=>{S=x;},pickers:()=>CAT.products.map(p=>({name:p.name,picker:p.picker,colors:p.colors||null,extra:p.extra_options||[]}))};
 </script>
 </body>
 </html>
