@@ -402,6 +402,16 @@ body.cp-open #toast:not(.act){display:none}
 #ncust .hint{margin:0 0 6px}
 .sums .row b.long{max-width:62%}
 #phBanner{background:#c0392b;color:#fff;font-weight:800;text-align:center;padding:6px 10px;font-size:14px;position:sticky;top:0;z-index:100}
+/* ---- direct send ---- */
+.obbar{display:block;width:100%;border:0;background:#c0392b;color:#fff;font-weight:800;font-size:15px;padding:10px 12px;text-align:center;position:sticky;top:0;z-index:90}
+.obbar.hidden{display:none}
+#sfQueued h2{font-size:24px;line-height:1.25;text-align:center;margin:0 0 14px}
+#sfSent h2,#sfSms h2{text-align:center}
+#sfSms #sfSentTitle{color:#7be08a;font-size:24px;line-height:1.25;margin:0 0 14px}
+#sfSending h2{text-align:center}
+.meta.st-sent,.meta.st-emailed{color:#1e7e34;font-weight:800}
+.meta.st-queued,.meta.st-failed,.meta.st-sending{color:#c0392b;font-weight:800}
+#ohSendStatus{margin-top:2px}
 
 </style>
 </head>
@@ -556,9 +566,22 @@ body.cp-open #toast:not(.act){display:none}
   </div>
 </div>
 <div id="sflow" role="dialog" aria-modal="true">
+  <div class="scard hidden" id="sfSending">
+    <div class="spin"></div>
+    <h2 data-t="sendingTitle">SENDING YOUR ORDER…</h2>
+    <div class="how" data-t="sendingBody">Please keep this screen open.</div>
+  </div>
+  <div class="scard hidden" id="sfQueued">
+    <h2 data-t="queuedTitle">Not sent yet — will send when online</h2>
+    <div class="how"><b id="sfQueuedInv"></b><br><span data-t="queuedBody">Your order is saved on this phone. It will send by itself as soon as you are online.</span></div>
+    <div class="warn hidden" id="sfQueuedErr"></div>
+    <button class="tbtn y huge" id="btnRetrySend" data-t="retry">RETRY</button>
+    <button type="button" class="quiet" id="btnMailFallback" data-t="mailFallback">Email it instead (opens your email app)</button>
+    <button type="button" class="quiet" id="sfQueuedClose" data-t="queuedClose">Close, keep waiting</button>
+  </div>
   <div class="scard hidden" id="sfSms">
-    <h2 data-t="smsTitle">TEXT GR8 GEL</h2>
-    <div class="how" id="sfSmsHow" data-t="smsHow">Your invoice PDF was sent by email. Now send GR8 GEL a quick text so they know it is coming.</div>
+    <h2 id="sfSentTitle" data-t="orderSent">ORDER SENT TO GR8 GEL SYSTEM</h2>
+    <div class="how" id="sfSmsHow" data-t="smsHow">Your order was sent. Now send GR8 GEL a quick text so they know it is coming.</div>
     <div class="warn hidden" id="sfSmsNote" data-t="smsNoteFb">If your email app opened without the PDF, attach the PDF from your Downloads folder and send the email.</div>
     <button class="tbtn y huge" id="btnSmsGr8" data-t="smsTitle">TEXT GR8 GEL</button>
     <button type="button" class="quiet" id="sfSkipSms" data-t="skipText">Skip the text</button>
@@ -837,9 +860,9 @@ return {build,preview,layout,drawPage,loadAssets,makePdf,fileStem,PW,PH};
 const CAT = {"groups": ["BASE & BUILDER BOTTLES", "BUILDER JARS", "TOP COATS", "COLORS, LINERS & ART GELS", "SETS & COLLECTIONS", "REFILLS 8OZ / 250ML", "BRUSHES", "DUAL TIPS", "TOOLS", "BITS, FILES & CARE", "LAMPS & MACHINES", "SAMPLES (NO CHARGE)"], "colorsets": {"FLEX BASE COLORS": ["#01 PEACHY PINK", "#02 PINK CRUSH", "#03 UNDER THE SHEETS", "#04 SKIN ON SKIN", "#05 BLUSHED DESIRE", "#06 BEACH FRONT", "#07 KISS ME MORE", "#08 PILLOW TALK", "#09 SAND DUNE", "#10 SEASHELL PINK", "#11 DIAMOND WHITE", "#12 SUNSET ROSE", "#13 ISLAND BLISS", "#14 PINK LEMONADE", "#15 LADY IN PINK", "#16 SAND DOLLAR", "#17 POUTY PINK", "#18 SATIN KISSES", "#19 CANDY", "#20 NATURAL PINK", "#21 GINGER", "#22 FRUIT PUNCH", "#23 STRAWBERRY", "#24 SOFT WHITE", "#25 VANILLA", "#26 LOTUS", "#27 SHORELINE", "#28 PINKISH", "#29 SANDY SHORES", "#30 GREY SKIES", "#31 LYCHEE FLESH", "#32 PASSION PINK", "#33 FULL NUDE", "#34 BLUSHING PLUM", "#35 ALMOND LATTE", "#36 DUSTY LAVENDER", "#37 SAPODILLA", "#38 ROSEWOOD", "#39 PEARLY PINK", "#40 BABY GIRL", "FULL COLLECTION"], "FLEX BUILT-IN COLORS": ["#01 SNOW CARNATION", "#02 PINK ANGEL", "#03 YOUNG MULBERRY", "#04 DESERT MIRAGE", "#05 BERRY YOGURT", "#06 COCONUT SILK", "#07 CHAMPAGNE", "#08 NAKED", "#09 MIST", "#10 BEACH BABE", "#11 BARE", "#12 SWEETHEART", "#13 LEMONADE", "#14 PASTEL PEACH", "#15 PINK QUARTZ", "#16 SOFT SAND", "#17 IRIS", "#18 CHERRY BLOSSOM", "#19 WILD ORCHID", "#20 SAND STORM", "FULL COLLECTION"], "BUILDER GEL JAR": ["#01 WHITE", "#02 SOFT GLOW", "#03 ROSE PETAL", "#04 PRINCESS BLOSSOM", "#05 COSMO BLUSH", "#06 MILKY WHITE", "#07 PINK TAFFY", "#08 ELECTRIC PINK", "#09 DUSKY ROSE", "#10 PINK GUAVA", "#11 CHIFFON CAKE", "#12 PEACH BLOSSOM", "#13 SAND BAR", "#14 SUGAR GLOSS", "#15 PIXIE PINK", "#16 BALLET", "#17 PETAL", "#18 KISS", "#19 BUBBLE", "#20 BEIGE", "#21 PINK MERMAID", "#22 PRINCESS", "#23 NUDE PINK", "#24 BALLET PINK", "#25 ICE WHITE", "#26 TOFFEE", "#27 PINK STAR", "#28 BABY PINK", "#29 CANDY KISS", "#30 NAKED TAN", "FULL COLLECTION"], "D.A.B FUSION": ["#01 WHITE", "#02 MILKY WHITE", "#03 SUGAR KISS", "#04 BERRY SORBET", "#05 COSMO ROSE", "#06 ICY PEARL", "#07 SKIN DEEP", "#08 PRINCESS", "#09 MILKY PINK", "#10 BARBIE PINK", "#11 CUPCAKE", "#12 BUBBLE GUM", "#13 SOFT PINK", "#14 BRIDAL PINK", "#15 VANILLA CRÈME", "CLEAR", "CLEAR PLUS+", "FULL COLLECTION"], "NUDE POLISH": ["#01 ONE", "#02 TWO", "#03 THREE", "#04 FOUR", "#05 FIVE", "#06 SIX", "#07 SEVEN", "#08 EIGHT", "#09 NINE", "#10 TEN", "#11 ELEVEN", "#12 TWELVE", "#13 THIRTEEN", "#14 FOURTEEN", "#15 FIFTEEN", "#16 SIXTEEN", "#17 SEVENTEEN", "#18 EIGHTEEN", "#19 NINETEEN", "#20 TWENTY", "FULL COLLECTION"], "NAIL FILES": ["Type A- 50pcs", "Type A- 10pcs", "Type B- 50pcs", "Type B- 10pcs", "Type C- 50pcs", "Type C- 10pcs", "Type D- 50pcs", "Type D- 10pcs"], "DUAL TIPS STYLES": ["1 STYLE TYPE", "2 STYLES TYPE", "3 STYLES TYPE", "4 STYLES TYPE"], "GENERAL": ["WHITE", "CLEAR", "BACK ORDERED"], "C3": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15"]}, "color_headers": {"FLEX BASE COLORS": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "FLEX BUILT-IN COLORS": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "BUILDER GEL JAR": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "D.A.B FUSION": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "NUDE POLISH": "GR8 GEL - NUDE POLISH 15ML #1-20", "NAIL FILES": "GR8 GEL - NAIL FILES", "DUAL TIPS STYLES": null, "GENERAL": null, "C3": "C³ OPENSTOCK C1-C15"}, "excel_color_list": [{"r": 1, "v": "GR8 GEL - FLEX BASE COLORS  20ML #1-40"}, {"r": 2, "v": "#01 PEACHY PINK"}, {"r": 3, "v": "#02 PINK CRUSH"}, {"r": 4, "v": "#03 UNDER THE SHEETS"}, {"r": 5, "v": "#04 SKIN ON SKIN"}, {"r": 6, "v": "#05 BLUSHED DESIRE"}, {"r": 7, "v": "#06 BEACH FRONT"}, {"r": 8, "v": "#07 KISS ME MORE"}, {"r": 9, "v": "#08 PILLOW TALK"}, {"r": 10, "v": "#09 SAND DUNE"}, {"r": 11, "v": "#10 SEASHELL PINK"}, {"r": 12, "v": "#11 DIAMOND WHITE"}, {"r": 13, "v": "#12 SUNSET ROSE"}, {"r": 14, "v": "#13 ISLAND BLISS"}, {"r": 15, "v": "#14 PINK LEMONADE"}, {"r": 16, "v": "#15 LADY IN PINK"}, {"r": 17, "v": "#16 SAND DOLLAR"}, {"r": 18, "v": "#17 POUTY PINK"}, {"r": 19, "v": "#18 SATIN KISSES"}, {"r": 20, "v": "#19 CANDY"}, {"r": 21, "v": "#20 NATURAL PINK"}, {"r": 22, "v": "#21 GINGER"}, {"r": 23, "v": "#22 FRUIT PUNCH"}, {"r": 24, "v": "#23 STRAWBERRY"}, {"r": 25, "v": "#24 SOFT WHITE"}, {"r": 26, "v": "#25 VANILLA"}, {"r": 27, "v": "#26 LOTUS"}, {"r": 28, "v": "#27 SHORELINE"}, {"r": 29, "v": "#28 PINKISH"}, {"r": 30, "v": "#29 SANDY SHORES"}, {"r": 31, "v": "#30 GREY SKIES"}, {"r": 32, "v": "#31 LYCHEE FLESH"}, {"r": 33, "v": "#32 PASSION PINK"}, {"r": 34, "v": "#33 FULL NUDE"}, {"r": 35, "v": "#34 BLUSHING PLUM"}, {"r": 36, "v": "#35 ALMOND LATTE"}, {"r": 37, "v": "#36 DUSTY LAVENDER"}, {"r": 38, "v": "#37 SAPODILLA"}, {"r": 39, "v": "#38 ROSEWOOD"}, {"r": 40, "v": "#39 PEARLY PINK"}, {"r": 41, "v": "#40 BABY GIRL"}, {"r": 42, "v": "FULL COLLECTION"}, {"r": 43, "v": "GR8 GEL - FLEX BUILT-IN COLORS  20ML  #1-20"}, {"r": 44, "v": "#01 SNOW CARNATION"}, {"r": 45, "v": "#02 PINK ANGEL"}, {"r": 46, "v": "#03 YOUNG MULBERRY"}, {"r": 47, "v": "#04 DESERT MIRAGE"}, {"r": 48, "v": "#05 BERRY YOGURT"}, {"r": 49, "v": "#06 COCONUT SILK"}, {"r": 50, "v": "#07 CHAMPAGNE"}, {"r": 51, "v": "#08 NAKED"}, {"r": 52, "v": "#09 MIST"}, {"r": 53, "v": "#10 BEACH BABE"}, {"r": 54, "v": "#11 BARE"}, {"r": 55, "v": "#12 SWEETHEART"}, {"r": 56, "v": "#13 LEMONADE"}, {"r": 57, "v": "#14 PASTEL PEACH"}, {"r": 58, "v": "#15 PINK QUARTZ"}, {"r": 59, "v": "#16 SOFT SAND"}, {"r": 60, "v": "#17 IRIS"}, {"r": 61, "v": "#18 CHERRY BLOSSOM"}, {"r": 62, "v": "#19 WILD ORCHID"}, {"r": 63, "v": "#20 SAND STORM"}, {"r": 64, "v": "FULL COLLECTION"}, {"r": 65, "v": "GR8 GEL - BUILDER GEL JAR 60G  #1-30"}, {"r": 66, "v": "#01 WHITE"}, {"r": 67, "v": "#02 SOFT GLOW"}, {"r": 68, "v": "#03 ROSE PETAL"}, {"r": 69, "v": "#04 PRINCESS BLOSSOM"}, {"r": 70, "v": "#05 COSMO BLUSH "}, {"r": 71, "v": "#06 MILKY WHITE"}, {"r": 72, "v": "#07 PINK TAFFY"}, {"r": 73, "v": "#08 ELECTRIC PINK"}, {"r": 74, "v": "#09 DUSKY ROSE"}, {"r": 75, "v": "#10 PINK GUAVA"}, {"r": 76, "v": "#11 CHIFFON CAKE"}, {"r": 77, "v": "#12 PEACH BLOSSOM"}, {"r": 78, "v": "#13 SAND BAR"}, {"r": 79, "v": "#14 SUGAR GLOSS"}, {"r": 80, "v": "#15 PIXIE PINK"}, {"r": 81, "v": "#17 PETAL"}, {"r": 82, "v": "#18 KISS"}, {"r": 83, "v": "#19 BUBBLE"}, {"r": 84, "v": "#20 BEIGE"}, {"r": 85, "v": "#16 BALLET"}, {"r": 86, "v": "#21 PINK MERMAID"}, {"r": 87, "v": "#22 PRINCESS"}, {"r": 88, "v": "#23 NUDE PINK"}, {"r": 89, "v": "#24 BALLET PINK"}, {"r": 90, "v": "#25 ICE WHITE"}, {"r": 91, "v": "#26 TOFFEE "}, {"r": 92, "v": "#27 PINK STAR"}, {"r": 93, "v": "#28 BABY PINK"}, {"r": 94, "v": "#29 CANDY KISS"}, {"r": 95, "v": "#30 NAKED TAN"}, {"r": 96, "v": "FULL COLLECTION"}, {"r": 97, "v": "GR8 GEL - D.A.B FUSION GEL 60G #1-15"}, {"r": 98, "v": "#1 WHITE "}, {"r": 99, "v": "#2 MILKY WHITE"}, {"r": 100, "v": "#3 SUGAR KISS"}, {"r": 101, "v": "#4 BERRY SORBET"}, {"r": 102, "v": "#5 COSMO ROSE"}, {"r": 103, "v": "#6 ICY PEARL"}, {"r": 104, "v": "#7 SKIN DEEP"}, {"r": 105, "v": "#8 PRINCESS"}, {"r": 106, "v": "#9 MILKY PINK"}, {"r": 107, "v": "#10 BARBIE PINK"}, {"r": 108, "v": "#11 CUPCAKE"}, {"r": 109, "v": "#12 BUBBLE GUM"}, {"r": 110, "v": "#13 SOFT PINK"}, {"r": 111, "v": "#14 BRIDAL PINK"}, {"r": 112, "v": "#15 VANILLA CRÈME"}, {"r": 113, "v": "CLEAR "}, {"r": 114, "v": "CLEAR +PLUS"}, {"r": 115, "v": "FULL COLLECTION"}, {"r": 116, "v": "GR8 GEL - NUDE POLISH 15ML  #1-20 "}, {"r": 117, "v": "#1 ONE "}, {"r": 118, "v": "#2 TWO"}, {"r": 119, "v": "#3 THREE"}, {"r": 120, "v": "#4 FOUR"}, {"r": 121, "v": "#5 FIVE"}, {"r": 122, "v": "#6 SIX"}, {"r": 123, "v": "#7 SEVEN"}, {"r": 124, "v": "#8 EIGHT"}, {"r": 125, "v": "#9 NINE"}, {"r": 126, "v": "#10 TEN"}, {"r": 127, "v": "#11 ELEVEN"}, {"r": 128, "v": "#12 TWELVE"}, {"r": 129, "v": "#13 THIRTEEN"}, {"r": 130, "v": "#14 FOURTEEN"}, {"r": 131, "v": "#15 FIFTEEN"}, {"r": 132, "v": "#16 SIXTEEN"}, {"r": 133, "v": "#17 SEVENTEEN"}, {"r": 134, "v": "#18 EIGHTEEN"}, {"r": 135, "v": "#19 NINETEEN"}, {"r": 136, "v": "#20 TWENTY"}, {"r": 137, "v": "FULL COLLECTION"}, {"r": 138, "v": "WHITE "}, {"r": 139, "v": "CLEAR"}, {"r": 140, "v": "BACK ORDERED "}, {"r": 141, "v": "GR8 NAIL FILES "}, {"r": 142, "v": "Type A- 50pcs"}, {"r": 143, "v": "Type A- 10pcs"}, {"r": 144, "v": "Type B- 50pcs"}, {"r": 145, "v": "Type B- 10pcs"}, {"r": 146, "v": "Type C- 50pcs"}, {"r": 147, "v": "Type C- 10pcs"}, {"r": 148, "v": "Type D- 50pcs"}, {"r": 149, "v": "Type D-10pcs"}, {"r": 151, "v": "1 STYLE TYPE"}, {"r": 152, "v": "2 STYLES TYPE"}, {"r": 153, "v": "3 STYLES TYPE"}, {"r": 154, "v": "4 STYLES TYPE"}], "codes": {}, "renames": {"products": {"GR8 GEL - FLEX BUILT IN CLEAR 35ML": "GR8 GEL - FLEX BUILT-IN CLEAR 35ML", "GR8 GEL - FLEX BUILT IN SET": "GR8 GEL - FLEX BUILT-IN SET", "GR8 GEL - CRIMSON COLLECTION": "GR8 GEL - C³ CRIMSON COLLECTION", "GR8 GEL - C3 SINGLE BOTTLES": "GR8 GEL - C³ OPENSTOCK"}, "colors": {"#05 COSMO BLUSH ": "#05 COSMO BLUSH", "#26 TOFFEE ": "#26 TOFFEE", "#1 WHITE ": "#01 WHITE", "#2 MILKY WHITE": "#02 MILKY WHITE", "#3 SUGAR KISS": "#03 SUGAR KISS", "#4 BERRY SORBET": "#04 BERRY SORBET", "#5 COSMO ROSE": "#05 COSMO ROSE", "#6 ICY PEARL": "#06 ICY PEARL", "#7 SKIN DEEP": "#07 SKIN DEEP", "#8 PRINCESS": "#08 PRINCESS", "#9 MILKY PINK": "#09 MILKY PINK", "CLEAR ": "CLEAR", "CLEAR +PLUS": "CLEAR PLUS+", "#1 ONE ": "#01 ONE", "#2 TWO": "#02 TWO", "#3 THREE": "#03 THREE", "#4 FOUR": "#04 FOUR", "#5 FIVE": "#05 FIVE", "#6 SIX": "#06 SIX", "#7 SEVEN": "#07 SEVEN", "#8 EIGHT": "#08 EIGHT", "#9 NINE": "#09 NINE", "Type D-10pcs": "Type D- 10pcs", "WHITE ": "WHITE", "BACK ORDERED ": "BACK ORDERED"}}, "products": [{"name": "GR8 GEL - ALL IN ONE BASE 20ML", "excel_name": "GR8 GEL - ALL IN ONE BASE 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - ALL IN ONE 35ML", "excel_name": "GR8 GEL - ALL IN ONE 35ML", "aliases": [], "price": 10.5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE CLEAR 20ML", "excel_name": "GR8 GEL - FLEX BASE CLEAR 20ML", "aliases": [], "price": 6.5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "excel_name": "GR8 GEL - FLEX BASE COLORS 20ML #1-40", "aliases": [], "price": 6.5, "group": "BASE & BUILDER BOTTLES", "colors": "FLEX BASE COLORS", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - FLEX BUILT-IN CLEAR 20ML", "excel_name": "GR8 GEL - FLEX BUILT-IN CLEAR 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN CLEAR 35ML", "excel_name": "GR8 GEL - FLEX BUILT IN CLEAR 35ML", "aliases": ["GR8 GEL - FLEX BUILT IN CLEAR 35ML"], "price": 10, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "excel_name": "GR8 GEL - FLEX BUILT-IN COLORS 20ML #1-20", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": "FLEX BUILT-IN COLORS", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - MEGA X 20ML", "excel_name": "GR8 GEL - MEGA X 20ML", "aliases": [], "price": 7, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MEGA X 35ML", "excel_name": "GR8 GEL - MEGA X 35ML", "aliases": [], "price": 10, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BONDER 20ML", "excel_name": "GR8 GEL - BONDER 20ML", "aliases": [], "price": 5, "group": "BASE & BUILDER BOTTLES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "excel_name": "GR8 GEL - BUILDER GEL JAR 60G #1-30", "aliases": [], "price": 8, "group": "BUILDER JARS", "colors": "BUILDER GEL JAR", "picker": "own", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - BUILDER BASE JAR", "excel_name": "GR8 GEL - BUILDER BASE JAR", "aliases": [], "price": 9, "group": "BUILDER JARS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "excel_name": "GR8 GEL - D.A.B FUSION GEL 60G #1-15", "aliases": [], "price": 7.5, "group": "BUILDER JARS", "colors": "D.A.B FUSION", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - EXTREME SHINE TOP COAT 20ML", "excel_name": "GR8 GEL - EXTREME SHINE TOP COAT 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX TOP COAT", "excel_name": "GR8 GEL - FLEX TOP COAT", "aliases": [], "price": 6.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MATTE TOP 20ML", "excel_name": "GR8 GEL - MATTE TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CHROME TOP 20ML", "excel_name": "GR8 GEL - CHROME TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BLOOMING TOP 20ML", "excel_name": "GR8 GEL - BLOOMING TOP 20ML", "aliases": [], "price": 5.5, "group": "TOP COATS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NUDE POLISH 15ML #1-20", "excel_name": "GR8 GEL - NUDE POLISH 15ML #1-20", "aliases": [], "price": 3.5, "group": "COLORS, LINERS & ART GELS", "colors": "NUDE POLISH", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - SUPER WHITE 20ML", "excel_name": "GR8 GEL - SUPER WHITE 20ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BLACK POLISH 20ML", "excel_name": "GR8 GEL - BLACK POLISH 20ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE BASE", "excel_name": "GR8 GEL - POKE BASE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE GEL BASE BLACK", "excel_name": "GR8 GEL - POKE GEL BASE BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - POKE GEL BASE WHITE", "excel_name": "GR8 GEL - POKE GEL BASE WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP TOP", "excel_name": "GR8 GEL - WATER DROP TOP", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP BASE", "excel_name": "GR8 GEL - WATER DROP BASE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WATER DROP COLOR", "excel_name": "GR8 GEL - WATER DROP COLOR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - RHINESTONE GEL BOTTLE 15ML", "excel_name": "GR8 GEL - RHINESTONE GEL BOTTLE 15ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D GEL MOLDING 15ML", "excel_name": "GR8 GEL - 3D GEL MOLDING 15ML", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER BLACK", "excel_name": "GR8 GEL - 3D LINER BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER WHITE", "excel_name": "GR8 GEL - 3D LINER WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 3D LINER CLEAR", "excel_name": "GR8 GEL - 3D LINER CLEAR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - WAVE GEL WHITE", "excel_name": "GR8 GEL - WAVE GEL WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - WAVE GEL BLACK", "excel_name": "GR8 GEL - WAVE GEL BLACK", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D GEL WHITE", "excel_name": "GR8 GEL - 4D GEL WHITE", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D GEL CLEAR", "excel_name": "GR8 GEL - 4D GEL CLEAR", "aliases": [], "price": 5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - OMBRE PAT GEL", "excel_name": "GR8 GEL - OMBRE PAT GEL", "aliases": [], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - PEARL OMBRE", "excel_name": "GR8 GEL - PEARL OMBRE", "aliases": [], "price": 7.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE SET", "excel_name": "GR8 GEL - FLEX BASE SET", "aliases": [], "price": 280, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BUILT-IN SET", "excel_name": "GR8 GEL - FLEX BUILT IN SET", "aliases": ["GR8 GEL - FLEX BUILT IN SET", "GR8 GEL - FLEX BUILT IN SET OF 20", "GR8 GEL - FLEX BUILT-IN SET OF 20"], "price": 140, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR SET", "excel_name": "GR8 GEL - BUILDER GEL JAR SET", "aliases": [], "price": 240, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NUDE POLISH SET", "excel_name": "GR8 GEL - NUDE POLISH SET", "aliases": [], "price": 70, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DIAMOND COLLECTION", "excel_name": "GR8 GEL - DIAMOND COLLECTION", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - C³ CRIMSON COLLECTION", "excel_name": "GR8 GEL - CRIMSON COLLECTION", "aliases": ["GR8 GEL - C3 CRIMSON COLLECTION", "GR8 GEL - CRIMSON COLLECTION"], "price": 90, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET A", "excel_name": "GR8 GEL - CATS EYE SET A", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET B", "excel_name": "GR8 GEL - CATS EYE SET B", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE SET C", "excel_name": "GR8 GEL - CATS EYE SET C", "aliases": [], "price": 95, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX GEL SET", "excel_name": "GR8 GEL - FLEX GEL SET", "aliases": [], "price": 35, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - 4D AURORA GEL SET", "excel_name": "GR8 GEL - 4D AURORA GEL SET", "aliases": [], "price": 33, "group": "SETS & COLLECTIONS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLEX BASE CLEAR REFILL 8OZ/250ML", "excel_name": "GR8 GEL - FLEX BASE CLEAR REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "clear", "extra_options": ["CLEAR", "CLEAR PLUS+"]}, {"name": "GR8 GEL - FLEX BUILT-IN REFILL 8OZ/250ML", "excel_name": "GR8 GEL - FLEX BUILT-IN REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER GEL JAR REFILL 8OZ/250ML", "excel_name": "GR8 GEL - BUILDER GEL JAR REFILL 8OZ/250ML", "aliases": [], "price": 30, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - ALL IN ONE REFILL 8OZ/250ML", "excel_name": "GR8 GEL - ALL IN ONE REFILL 8OZ/250ML", "aliases": [], "price": 40, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - TOP COAT REFILL SET 8OZ/250ML", "excel_name": "GR8 GEL - TOP COAT REFILL SET 8OZ/250ML", "aliases": [], "price": 45, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - MEGA X REFILL", "excel_name": "GR8 GEL - MEGA X REFILL", "aliases": [], "price": 40, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - SUPER WHITE REFILL", "excel_name": "GR8 GEL - SUPER WHITE REFILL", "aliases": [], "price": 28, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - SUPER BLACK REFILL", "excel_name": "GR8 GEL - SUPER BLACK REFILL", "aliases": [], "price": 25, "group": "REFILLS 8OZ / 250ML", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH TYPE 1", "excel_name": "GR8 GEL - GEL BRUSH TYPE 1", "aliases": [], "price": 5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH TYPE 2", "excel_name": "GR8 GEL - GEL BRUSH TYPE 2", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BUILDER BRUSH 1 HEAD", "excel_name": "GR8 GEL - GEL BUILDER BRUSH 1 HEAD", "aliases": [], "price": 5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - GEL BRUSH 2 HEAD", "excel_name": "GR8 GEL - GEL BRUSH 2 HEAD", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER FLAT & ROUND BRUSH", "excel_name": "GR8 GEL - BUILDER FLAT & ROUND BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - BUILDER BRUSH & LINER", "excel_name": "GR8 GEL - BUILDER BRUSH & LINER", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DOUBLE LINER SHORT BRUSH", "excel_name": "GR8 GEL - DOUBLE LINER SHORT BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DOUBLE LONG LINER BRUSH", "excel_name": "GR8 GEL - DOUBLE LONG LINER BRUSH", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - LINER BRUSH 2 HEADS", "excel_name": "GR8 GEL - LINER BRUSH 2 HEADS", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FLOWER BRUSH 2 HEAD", "excel_name": "GR8 GEL - FLOWER BRUSH 2 HEAD", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - FRENCH BRUSH 3 SIZES", "excel_name": "GR8 GEL - FRENCH BRUSH 3 SIZES", "aliases": [], "price": 6, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - OMBRE & FLOWER", "excel_name": "GR8 GEL - OMBRE & FLOWER", "aliases": [], "price": 6.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DAB BRUSH REGULAR", "excel_name": "GR8 GEL - DAB BRUSH REGULAR", "aliases": [], "price": 7, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DAB BRUSH KOLINSKY", "excel_name": "GR8 GEL - DAB BRUSH KOLINSKY", "aliases": [], "price": 8.5, "group": "BRUSHES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL SANDWICH FORMING TIPS", "excel_name": "GR8 GEL - DUAL SANDWICH FORMING TIPS", "aliases": [], "price": 8, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL TIPS 12 STYLES", "excel_name": "GR8 GEL - DUAL TIPS 12 STYLES", "aliases": [], "price": 7, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - DUAL TIPS 4 STYLES", "excel_name": "GR8 GEL - DUAL TIPS 4 STYLES", "aliases": [], "price": 8, "group": "DUAL TIPS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE BALL TOOL", "excel_name": "GR8 GEL - CATS EYE BALL TOOL", "aliases": [], "price": 1, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE RED TOOL", "excel_name": "GR8 GEL - CATS EYE RED TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE WOOD TOOL", "excel_name": "GR8 GEL - CATS EYE WOOD TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE FRENCH TOOL", "excel_name": "GR8 GEL - CATS EYE FRENCH TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - OMBRE SPONGE TOOL", "excel_name": "GR8 GEL - OMBRE SPONGE TOOL", "aliases": [], "price": 3.5, "group": "TOOLS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL BIT FOR CUTICLES", "excel_name": "GR8 GEL - NAIL BIT FOR CUTICLES", "aliases": [], "price": 13, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL BIT FOR LARGE REMOVALS", "excel_name": "GR8 GEL - NAIL BIT FOR LARGE REMOVALS", "aliases": [], "price": 14, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL FILES", "excel_name": "GR8 GEL - NAIL FILES", "aliases": [], "price": 18, "group": "BITS, FILES & CARE", "colors": "NAIL FILES", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - REMOVER GREEN", "excel_name": "GR8 GEL - REMOVER GREEN", "aliases": [], "price": 15, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - REMOVER BLACK", "excel_name": "GR8 GEL - REMOVER BLACK", "aliases": [], "price": 15, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CUTICLE OIL", "excel_name": "GR8 GEL - CUTICLE OIL", "aliases": [], "price": 1.75, "group": "BITS, FILES & CARE", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - LED GEL LAMP 128WATT", "excel_name": "GR8 GEL - LED GEL LAMP 128WATT", "aliases": [], "price": 95, "group": "LAMPS & MACHINES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - NAIL DRILL MACHINE", "excel_name": "GR8 GEL - NAIL DRILL MACHINE", "aliases": [], "price": 65, "group": "LAMPS & MACHINES", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - CATS EYE GEL", "excel_name": "GR8 GEL - CATS EYE GEL", "aliases": [], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": null, "picker": "none", "extra_options": null}, {"name": "GR8 GEL - C³ OPENSTOCK", "excel_name": "GR8 GEL - C3 SINGLE BOTTLES", "aliases": ["GR8 GEL - C3 OPENSTOCK", "C³ OPENSTOCK", "C3 OPENSTOCK", "GR8 GEL - C³ SINGLE BOTTLES", "GR8 GEL - C3 SINGLE BOTTLES", "C³ SINGLE BOTTLES", "C3 SINGLE BOTTLES"], "price": 6.5, "group": "COLORS, LINERS & ART GELS", "colors": "C3", "picker": "own", "extra_options": null}, {"name": "GR8 GEL - SAMPLE COLOR CHART", "excel_name": "GR8 GEL - SAMPLE COLOR CHART", "aliases": ["SAMPLE COLOR CHART", "COLOR CHART", "SAMPLE COLOR CHARTS", "GR8 GEL - COLOR CHART"], "price": 0, "group": "SAMPLES (NO CHARGE)", "colors": null, "picker": "none", "extra_options": null, "no_charge": true}], "customers": []};
 const EF_RATES = {};
 const TEMPLATE_B64 = "";
-const APP_VERSION = "2026-12-06.1732";
+const APP_VERSION = "2026-12-06.2139";
 const FORMAT = "GR8-ORDER-1";
-const CL = {"name": "CLIENT DIRECT ORDER EAST", "filetag": "CLIENT DIRECT EAST", "prefix": "gr8c-east", "region": "east", "placeholder": false, "smsTo": "+17276788888", "smsPhrase": "NEW ORDER FROM ORDERING CLIENT", "email": "gr8gelinvoice@gmail.com"};
+const CL = {"name": "CLIENT DIRECT ORDER EAST", "filetag": "CLIENT DIRECT EAST", "prefix": "gr8c-east", "region": "east", "placeholder": false, "smsTo": "+17276788888", "smsPhrase": "NEW ORDER FROM ORDERING CLIENT", "email": "gr8gelinvoice@gmail.com", "webapp": "https://script.google.com/macros/s/AKfycbzXWzr42wBrZSk3L63plDUAgPMXBhq4Vsd8yWeUIha32ZwwUGAhd5n9VqliRb0U9lNZLw/exec", "token": "8eb5f8a9520e0b18b7ab28745a718dfd46252b55"};
 const KEY = "gr8c-east-order-v1", KEY_CUST = "gr8c-east-customers-v1", KEY_SENT = "gr8c-east-sent-v1", KEY_LOG = "gr8c-east-log-v1", KEY_PROFILE = "gr8c-east-profile-v1";
 const MISSING_MERGE_ROWS = [14, 41, 42, 57];
 
@@ -1017,7 +1040,7 @@ function recordSubmitted(order){
   const log=orderLog();
   const rec=orderToRecord(order);
   const i=log.findIndex(x=>x.invoice_number===rec.invoice_number && !x.deleted);
-  if(i>=0){ rec.text_sent=!!log[i].text_sent; rec.email_sent=!!log[i].email_sent; rec.replaced_by=log[i].replaced_by||null; rec.submitted_at=log[i].submitted_at||rec.submitted_at; log[i]=rec; }
+  if(i>=0){ rec.text_sent=!!log[i].text_sent; ["send_status","submission_id","sent_at","send_err","send_tries"].forEach(k=>{ if(log[i][k]!==undefined) rec[k]=log[i][k]; }); rec.email_sent=!!log[i].email_sent; rec.replaced_by=log[i].replaced_by||null; rec.submitted_at=log[i].submitted_at||rec.submitted_at; log[i]=rec; }
   else log.push(rec);
   if(rec.edited_from){
     log.forEach(x=>{ if(x.invoice_number===rec.edited_from) x.replaced_by=rec.invoice_number; });
@@ -1920,7 +1943,7 @@ function renderOhist(){
       let mark="";
       if(o.replaced_by && refExists(o.replaced_by)) mark=`<span class="ohmark">${esc(tf("editedTo",{n:o.replaced_by}))}</span>`;
       else if(o.edited_from && refExists(o.edited_from)) mark=`<span class="ohmark">${esc(tf("editedFrom",{n:o.edited_from}))}</span>`;
-      h+=`<div class="ohrow"><button type="button" class="ohcard" data-ohi="${esc(o.invoice_number)}"><span class="tot">${esc(m2(tot))}</span><b>${esc(o.invoice_number)}</b><div class="meta">${esc(dispDate(o.date))} · ${esc(pcs)} ${esc(t("items")||"pcs")}</div>${mark}</button><button type="button" class="ohtrash" data-ohdel="${esc(o.invoice_number)}" aria-label="${esc(t("deleteOrder"))}" title="${esc(t("deleteOrder"))}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></svg></button></div>`;
+      h+=`<div class="ohrow"><button type="button" class="ohcard" data-ohi="${esc(o.invoice_number)}"><span class="tot">${esc(m2(tot))}</span><b>${esc(o.invoice_number)}</b><div class="meta">${esc(dispDate(o.date))} · ${esc(pcs)} ${esc(t("items")||"pcs")}</div>${mark}${typeof sendBadge==="function"?sendBadge(o):""}</button><button type="button" class="ohtrash" data-ohdel="${esc(o.invoice_number)}" aria-label="${esc(t("deleteOrder"))}" title="${esc(t("deleteOrder"))}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></svg></button></div>`;
     });
     body.innerHTML=h;
     return;
@@ -1938,7 +1961,9 @@ function renderOhist(){
   h+=`<div class="meta">${esc(dispDate(o.date))}${o.submitted_at&&dispTime(o.submitted_at)? " · "+esc(dispTime(o.submitted_at)):""}</div>`;
   if(o.replaced_by && refExists(o.replaced_by)) h+=`<div class="ohmark">${esc(tf("editedTo",{n:o.replaced_by}))}</div>`;
   if(o.edited_from && refExists(o.edited_from)) h+=`<div class="ohmark">${esc(tf("editedFrom",{n:o.edited_from}))}</div>`;
-  h+=`<div class="meta">${esc(o.text_sent?t("textSent"):t("notYet"))} · ${esc(o.email_sent?t("emailSent"):t("notYet"))}</div>`;
+  h+=`<div class="meta">${esc(o.text_sent?t("textSent"):t("notYet"))}</div>`;
+  h+=`<div class="meta st st-${esc(o.send_status||"none")}" id="ohSendStatus">${esc(sendStatusText(o))}</div>`;
+  if(typeof obFind==="function" && obFind(o.invoice_number)) h+=`<button type="button" class="tbtn y" id="ohRetry" data-t="retrySend">${esc(t("retrySend"))}</button>`;
   if(o.stub) h+=`<p class="ohmark">${esc(t("stubOrder"))}</p>`;
   h+=`<h2>${esc(t("rvItems"))}</h2>`;
   (o.lines||[]).forEach(l=>{
@@ -2047,11 +2072,11 @@ $("btnCancelEdit").addEventListener("click",cancelEdit);
 
 function csvEsc(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
 function logToCsv(list){
-  const head=["invoice_number","date","submitted_at","code","customer","tel","address","pieces","subtotal","shipping","discount","grand_total","text_sent","email_sent","edited_from","replaced_by","items"];
+  const head=["invoice_number","date","submitted_at","code","customer","tel","address","pieces","subtotal","shipping","discount","grand_total","text_sent","email_sent","send_status","edited_from","replaced_by","items"];
   const rows=list.map(o=>{
     const items=(o.lines||[]).map(l=>[l.product,l.color||"",l.qty,l.price].join(" | ")).join("; ");
     const T=o.totals||{}, c=o.customer||{};
-    return [o.invoice_number,o.date,o.submitted_at,o.code,c.name,c.tel,c.address,T.pieces,T.subtotal,o.shipping,T.discount,T.grand_total,o.text_sent,o.email_sent,o.edited_from||"",o.replaced_by||"",items].map(csvEsc).join(",");
+    return [o.invoice_number,o.date,o.submitted_at,o.code,c.name,c.tel,c.address,T.pieces,T.subtotal,o.shipping,T.discount,T.grand_total,o.text_sent,o.email_sent,o.send_status||"",o.edited_from||"",o.replaced_by||"",items].map(csvEsc).join(",");
   });
   return [head.join(","),...rows].join("\r\n");
 }
@@ -2119,12 +2144,23 @@ const CL_EN={
   miShipName:"Ship-to name", miShipAddr:"Ship-to address", miShipTel:"Ship-to phone (optional)",
   miIncomplete:"MY INFO IS INCOMPLETE. Tap MY INFO and fill in the red fields.",
   smsTitle:"TEXT GR8 GEL",
-  smsHow:"Your invoice PDF was sent by email. Now send GR8 GEL a quick text so they know it is coming.",
+  smsHow:"Your order was sent. Now send GR8 GEL a quick text so they know it is coming.",
   smsNoteFb:"If your email app opened without the PDF, attach the PDF from your Downloads folder and send the email.",
+  looksGood:"SEND ORDER",
+  orderSent:"ORDER SENT TO GR8 GEL SYSTEM", orderEmailed:"ORDER EMAILED TO GR8 GEL",
+  sendingTitle:"SENDING YOUR ORDER…", sendingBody:"Please keep this screen open.",
+  queuedTitle:"Not sent yet — will send when online",
+  queuedBody:"Your order is saved on this phone. It will send by itself as soon as you are online.",
+  retry:"RETRY", mailFallback:"Email it instead (opens your email app)", queuedClose:"Close, keep waiting",
+  stSent:"Sent to GR8 GEL ✓", stEmailed:"Sent by email app", stQueued:"Not sent yet — will send when online", stFailed:"Not sent — tap RETRY", stSending:"Sending…",
+  errOffline:"You are offline.", errNetwork:"Could not reach the GR8 GEL System.", errBusy:"The GR8 GEL System is busy. Trying again soon.",
+  errConfig:"Sending is not set up yet.", errOther:"The order could not be sent.",
+  queuedToast:"Saved. It will send when you are online.", obBar:"{n} order(s) not sent yet", obView:"VIEW",
+  sentLate:"ORDER SENT TO GR8 GEL SYSTEM", textNow:"TEXT GR8 GEL", retrySend:"RETRY SENDING",
   skipText:"Skip the text",
   sendHint:"NEXT: ORDER SUBMISSION TO GR8 GEL SYSTEM", sendHintMany:"NEXT: ORDER SUBMISSION TO GR8 GEL SYSTEM",
   makingBody:"One moment. The app is preparing your invoice PDF.",
-  invFail:"This phone could not make the invoice PDF. The order will still be sent as plain email text.",
+  invFail:"This phone could not make the invoice PDF. The order will still be sent as text.",
   needCust:"Please fill in My Info first.", pickCustAfter:"Order copied. Check the items, then submit.",
   shareText:"TEXT GR8 GEL", textMichael:"TEXT GR8 GEL", sharePdf:"EMAIL PDF",
   resendTextHint:"Opens a text to GR8 GEL (nothing attached).", resendEmailHint:"Emails the invoice PDF to GR8 GEL.",
@@ -2139,6 +2175,17 @@ Object.assign(EN,CL_EN);
 document.querySelectorAll("[data-t]").forEach(el=>{ const k=el.dataset.t; if(k in CL_EN && !el.children.length) el.textContent=CL_EN[k]; });
 Object.assign(VI,{
   chkText:"Nhắn tin",
+  looksGood:"GỬI ĐƠN",
+  orderSent:"ĐÃ GỬI ĐƠN ĐẾN HỆ THỐNG GR8 GEL", orderEmailed:"ĐÃ EMAIL ĐƠN CHO GR8 GEL",
+  sendingTitle:"ĐANG GỬI ĐƠN…", sendingBody:"Vui lòng giữ màn hình này mở.",
+  queuedTitle:"Chưa gửi được — sẽ tự gửi khi có mạng",
+  queuedBody:"Đơn của bạn đã được lưu trên điện thoại này. Đơn sẽ tự gửi ngay khi có mạng.",
+  retry:"THỬ LẠI", mailFallback:"Gửi bằng email thay thế (mở ứng dụng email)", queuedClose:"Đóng, tiếp tục chờ",
+  stSent:"Đã gửi đến GR8 GEL ✓", stEmailed:"Đã gửi bằng ứng dụng email", stQueued:"Chưa gửi — sẽ tự gửi khi có mạng", stFailed:"Chưa gửi — bấm THỬ LẠI", stSending:"Đang gửi…",
+  errOffline:"Bạn đang không có mạng.", errNetwork:"Không kết nối được với hệ thống GR8 GEL.", errBusy:"Hệ thống GR8 GEL đang bận. Sẽ thử lại sau.",
+  errConfig:"Chức năng gửi chưa được cài đặt.", errOther:"Không gửi được đơn.",
+  queuedToast:"Đã lưu. Đơn sẽ gửi khi có mạng.", obBar:"{n} đơn chưa gửi", obView:"XEM",
+  sentLate:"ĐÃ GỬI ĐƠN ĐẾN HỆ THỐNG GR8 GEL", textNow:"NHẮN TIN CHO GR8 GEL", retrySend:"THỬ GỬI LẠI",
   myInfo:"Thông tin của tôi", myInfoBtn:"THÔNG TIN",
   miHint:"Chỉ cần điền một lần. Thông tin được lưu trên điện thoại này và tự điền vào mỗi đơn hàng.",
   miRed:"Vui lòng điền các ô màu đỏ.", miSaved:"Đã lưu thông tin", miSave:"LƯU THÔNG TIN",
@@ -2147,12 +2194,12 @@ Object.assign(VI,{
   miShipName:"Tên nơi nhận", miShipAddr:"Địa chỉ nhận hàng", miShipTel:"Điện thoại nơi nhận (không bắt buộc)",
   miIncomplete:"THÔNG TIN CHƯA ĐỦ. Bấm THÔNG TIN và điền các ô màu đỏ.",
   smsTitle:"NHẮN TIN CHO GR8 GEL",
-  smsHow:"Hóa đơn PDF đã được gửi bằng email. Bây giờ hãy nhắn tin ngắn cho GR8 GEL để họ biết đơn đang đến.",
+  smsHow:"Đơn của bạn đã được gửi. Bây giờ hãy nhắn tin ngắn cho GR8 GEL để họ biết đơn đang đến.",
   smsNoteFb:"Nếu ứng dụng email mở ra mà không có file PDF, hãy đính kèm file PDF trong thư mục Tải xuống rồi gửi email.",
   skipText:"Bỏ qua tin nhắn",
   sendHint:"TIẾP THEO: GỬI ĐƠN ĐẾN HỆ THỐNG GR8 GEL", sendHintMany:"TIẾP THEO: GỬI ĐƠN ĐẾN HỆ THỐNG GR8 GEL",
   makingBody:"Chờ một chút. App đang làm hóa đơn PDF của bạn.",
-  invFail:"Điện thoại này không tạo được hóa đơn PDF. Đơn vẫn sẽ được gửi bằng email dạng chữ.",
+  invFail:"Điện thoại này không tạo được hóa đơn PDF. Đơn vẫn sẽ được gửi dạng chữ.",
   needCust:"Vui lòng điền Thông tin của tôi trước.", pickCustAfter:"Đã chép đơn. Kiểm tra sản phẩm rồi gửi đơn.",
   shareText:"NHẮN GR8 GEL", textMichael:"NHẮN GR8 GEL", sharePdf:"GỬI EMAIL PDF",
   resendTextHint:"Mở tin nhắn gửi GR8 GEL (không đính kèm).", resendEmailHint:"Gửi email hóa đơn PDF cho GR8 GEL.",
@@ -2256,11 +2303,12 @@ async function sendSms(){
   openReview();
 }
 function looksGood(){
-  if($("btnLooksGood").disabled) return;
+  if($("btnLooksGood").disabled || SENDING) return;
   if(orderIssues().length || missingChoices().length) return;
+  SENDING=true; $("btnLooksGood").disabled=true;
   const order=prepareSubmit();
   SF.order=order; SF.mode="send";
-  doEmail();                       // the PDF was built while the review was open, so share() runs inside this tap
+  sendNow(order).finally(()=>{ SENDING=false; });     // ONE tap: straight to the GR8 GEL web app, no email app
 }
 async function doEmail(){
   const o=SF.order||S.last_order||LAST_SENT.order; if(!o) return;
@@ -2275,7 +2323,7 @@ async function doEmail(){
     if(fb){ const d=downloadStep("email"); setTimeout(()=>go(mailtoUrl(o)), d.length?1600:50); }
     return;
   }
-  markSent(o,"email"); S.submit_emailed=true; S.submit_step="text"; save();
+  markSent(o,"email"); obDrop(o.invoice_number,"emailed"); S.submit_emailed=true; S.submit_step="text"; save();
   if(fb){ const d=downloadStep("email"); setTimeout(()=>go(mailtoUrl(o)), d.length?1600:50); }
   closeReview(); sfShow("sms",fb);
 }
@@ -2288,19 +2336,196 @@ function doText(){
 }
 function sfShow(which,fb){
   toastOff(); $("sflow").classList.add("on"); document.body.style.overflow="hidden";
-  [["email","sfEmail"],["resend","sfResend"],["sms","sfSms"]].forEach(([k,id])=>$(id).classList.toggle("hidden",k!==which));
-  if(which==="sms") $("sfSmsNote").classList.toggle("hidden",!fb);
+  [["email","sfEmail"],["resend","sfResend"],["sms","sfSms"],["sending","sfSending"],["queued","sfQueued"]].forEach(([k,id])=>$(id).classList.toggle("hidden",k!==which));
+  if(which==="sms"){
+    $("sfSmsNote").classList.toggle("hidden",!fb);
+    const rec=logRec((SF.order||S.last_order||{}).invoice_number), via=rec&&rec.send_status==="emailed";
+    $("sfSentTitle").textContent=t(via?"orderEmailed":"orderSent"); $("sfSentTitle").dataset.t=via?"orderEmailed":"orderSent";
+  }
   if(which==="resend"){ $("sfResendTextHow").textContent=t("resendTextHint"); $("sfResendEmailHow").textContent=t("resendEmailHint"); }
   if(which==="email"){ $("sfEmailHow").textContent=t("how2short"); $("sfEmailFiles").textContent=""; $("sfEmailWarn").classList.add("hidden"); $("sfSaveEmail").classList.add("hidden"); }
+  if(which==="queued") paintQueued();
 }
 function resumeSend(){
   SF.mode="send";
-  if(S.submit_emailed && !S.submit_texted && S.last_order){ SF.order=S.last_order; sfShow("sms",false); }
+  const o=S.last_order, e=o&&obFind(o.invoice_number);
+  if(e){ SF.order=o; sfShow("queued"); obRun({force:true}); }
+  else if(S.submit_emailed && !S.submit_texted && o){ SF.order=o; sfShow("sms",false); }
   else openReview();
 }
 $("btnSmsGr8").addEventListener("click",()=>{ SF.mode="send"; doText(); });
 $("sfSkipSms").addEventListener("click",()=>finishAndFresh());
-window.GR8C={CL,profileRaw,profileMissing,profileCustomer,clientSmsUrl,clientSmsBody,openMyInfo,EN,VI,totals,SHIP_FREE_C,SHIP_INFORM};
+/* ---------- DIRECT SEND: one tap posts the order to the GR8 GEL web app (Google Apps Script), no email app ----------
+   - The order is saved in an OUTBOX (localStorage) BEFORE the first attempt, so a dead battery / closed tab never loses it.
+   - Offline or failed: it stays queued and is retried on its own (back online, app opened, timer with back-off) or by RETRY.
+   - Never twice: one random submission_id per order is reused on every attempt; the web app sends the email only the
+     first time it sees an id and answers {ok:true,duplicate:true} afterwards. The phone also drops an order the moment
+     its log says "sent", and runs one send at a time.
+   - The email app (share sheet / mailto) is only the last-resort button on the "Not sent yet" screen. */
+const OB_KEY=KEY_LOG.replace("-log-v1","-outbox-v1");
+const OB_BACKOFF=[15,30,60,120,300];           // seconds between automatic retries, then every 5 minutes
+let SENDING=false, OB_CHAIN=Promise.resolve(), OB_TIMER=null, OB_UI=null;
+const OB_INFLIGHT=new Set(), OB_PDF={};
+function webappReady(){ return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec$/.test(CL.webapp||"") && !/PASTE_/.test(CL.webapp); }
+function obRead(){ try{ const a=JSON.parse(localStorage.getItem(OB_KEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function obWrite(a){ try{ localStorage.setItem(OB_KEY,JSON.stringify(a)); }catch(e){ console.warn(e); } }
+function obFind(inv){ return obRead().find(x=>x.invoice_no===inv)||null; }
+function obById(id){ return obRead().find(x=>x.id===id)||null; }
+function obPut(e){ const a=obRead().filter(x=>x.id!==e.id); a.push(e); obWrite(a); }
+function obRemove(id){ obWrite(obRead().filter(x=>x.id!==id)); delete OB_PDF[id]; }
+function logRec(inv){ return inv? orderLog().find(x=>x.invoice_number===inv && !x.deleted)||null : null; }
+function newSubId(){
+  try{ if(crypto.randomUUID) return crypto.randomUUID().replace(/-/g,""); }catch(e){}
+  let s=""; for(let i=0;i<32;i++) s+=Math.floor(Math.random()*16).toString(16); return s;
+}
+/* the email-app fallback was used: stop the automatic direct send so GR8 GEL never gets the order twice */
+function obDrop(inv,status){
+  const e=obFind(inv); if(e) obRemove(e.id);
+  if(inv) patchLog(inv,{send_status:status||"emailed",send_err:""});
+  obSchedule(); obBar();
+}
+function blobToB64(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]||""); r.onerror=()=>rej(r.error); r.readAsDataURL(b); }); }
+async function pdfFor(e){
+  if(OB_PDF[e.id]) return OB_PDF[e.id];
+  const sameSF=SF.res && SF.res.pdf && SF.order && SF.order.invoice_number===e.invoice_no;
+  if(sameSF){ OB_PDF[e.id]=SF.res.pdf; return SF.res.pdf; }
+  if(LAST_SENT.res && LAST_SENT.res.pdf && LAST_SENT.order && LAST_SENT.order.invoice_number===e.invoice_no){ OB_PDF[e.id]=LAST_SENT.res.pdf; return LAST_SENT.res.pdf; }
+  try{ const r=await INV.build(e.order); if(r && r.pdf){ OB_PDF[e.id]=r.pdf; return r.pdf; } }catch(err){ console.warn(err); }
+  return null;                                   // no PDF: the order still goes out as text
+}
+/* one attempt. Resolves {ok, dup, retry, error}; never throws */
+async function postOrder(e){
+  if(!webappReady()) return {ok:false,error:"not_configured",retry:false};
+  if(navigator.onLine===false) return {ok:false,error:"offline",retry:true,offline:true};
+  const o=e.order; let pdf=null;
+  try{ pdf=await pdfFor(e); }catch(err){}
+  const payload={invoice_no:e.invoice_no, submission_id:e.id, business:(o.customer&&o.customer.name||"").trim(), subject:emailSubject(o),
+    body_text:smsText(o).replace(/\n/g,"\r\n"), app:CL.region, token:CL.token, reply_to:(o.customer&&o.customer.email)||""};
+  if(pdf){ try{ payload.pdf_base64=await blobToB64(pdf); payload.pdf_filename=pdf.name; }catch(err){ console.warn(err); } }
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),75000);
+  try{
+    // text/plain = a "simple" request: no CORS preflight (Apps Script web apps cannot answer one). The 302 to
+    // script.googleusercontent.com is followed by fetch and that reply carries Access-Control-Allow-Origin:*, so it is readable.
+    const r=await fetch(CL.webapp,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ctl.signal,redirect:"follow"});
+    const txt=await r.text(); let j=null; try{ j=JSON.parse(txt); }catch(err){}
+    if(j && j.ok===true) return {ok:true,dup:!!j.duplicate};
+    if(j && j.ok===false) return {ok:false,error:String(j.error||"error"),retry:j.retry!==false};
+    return {ok:false,error:"bad_response",retry:true};      // e.g. a Google HTML page: treat as not delivered, retry is safe
+  }catch(err){
+    return {ok:false,error:navigator.onLine===false?"offline":"network",retry:true,offline:navigator.onLine===false};
+  }finally{ clearTimeout(tm); }
+}
+function errText(code){
+  return t(({offline:"errOffline",network:"errNetwork",bad_response:"errNetwork",rate_limited:"errBusy",busy:"errBusy",server_error:"errBusy",daily_cap:"errBusy",not_configured:"errConfig"})[code]||"errOther");
+}
+function sendStatusText(o){
+  const s=o&&o.send_status;
+  if(s==="sent") return t("stSent"); if(s==="emailed") return t("stEmailed"); if(s==="queued") return t("stQueued");
+  if(s==="failed") return t("stFailed"); if(s==="sending") return t("stSending");
+  return o&&o.email_sent? t("emailSent"):t("notYet");
+}
+function sendBadge(o){ const s=o&&o.send_status; return s? `<div class="meta st st-${esc(s)}">${esc(sendStatusText(o))}</div>`:""; }
+function obCurrent(e){ return !!(e && SF.order && SF.order.invoice_number===e.invoice_no); }
+function sflowOn(){ return $("sflow").classList.contains("on"); }
+function paintQueued(){
+  const inv=(SF.order||S.last_order||{}).invoice_number, e=OB_UI?obById(OB_UI):obFind(inv);
+  $("sfQueuedErr").textContent=e&&e.err? errText(e.err):""; $("sfQueuedErr").classList.toggle("hidden",!(e&&e.err));
+  $("sfQueuedInv").textContent=e?e.invoice_no:inv||"";
+}
+function obBar(){
+  let b=$("obBar"); const n=obRead().length;
+  if(!b){ b=document.createElement("button"); b.type="button"; b.id="obBar"; b.className="obbar hidden"; $("top").insertAdjacentElement("afterend",b);
+    b.addEventListener("click",()=>{ const e=obRead()[0]; if(!e) return; OB_UI=e.id; SF.order=e.order; SF.mode="send"; closeOrders&&closeOrders(); closeReview(); sfShow("queued"); }); }
+  b.classList.toggle("hidden",!n); b.textContent=n? "⚠ "+tf("obBar",{n})+" · "+t("obView"):"";
+}
+function obSchedule(){
+  clearTimeout(OB_TIMER); OB_TIMER=null;
+  const due=obRead().filter(e=>!e.perm).map(e=>e.next_at||0); if(!due.length) return;
+  const wait=Math.max(1500,Math.min(...due)-Date.now());
+  OB_TIMER=setTimeout(()=>obRun({}),Math.min(wait,300000));
+}
+function uiAfterSent(e){
+  const inv=e.invoice_no, cur=!!(S.last_order && S.last_order.invoice_number===inv && S.submit_pending);
+  if(cur){ S.submit_emailed=true; S.submit_step="text"; save(); }
+  const showing=sflowOn() && (!$("sfSending").classList.contains("hidden") || !$("sfQueued").classList.contains("hidden")) && obCurrent(e);
+  if(cur && showing){ SF.order=S.last_order; sfShow("sms",false); return; }          // the normal case: next step is the text to GR8 GEL
+  if(showing) closeSflow();
+  toastAct(t("sentLate")+" · "+inv, t("textNow"), ()=>{ go(clientSmsUrl(e.order)); markSent(e.order,"text"); }, 15000);   // a queued order went out later
+}
+function uiAfterFail(e){
+  if(sflowOn() && obCurrent(e) && (!$("sfSending").classList.contains("hidden") || !$("sfQueued").classList.contains("hidden"))){ OB_UI=e.id; sfShow("queued"); }
+}
+async function obRun(o){
+  o=o||{};
+  OB_CHAIN=OB_CHAIN.then(()=>obRunInner(o)).catch(err=>console.warn(err));
+  return OB_CHAIN;
+}
+async function obRunInner(o){
+  for(const id of obRead().map(x=>x.id)){
+    if(o.only && o.only!==id) continue;
+    const e=obById(id); if(!e) continue;                       // already sent / dropped
+    const rec=logRec(e.invoice_no);
+    if(rec && (rec.send_status==="sent"||rec.send_status==="emailed")){ obRemove(id); continue; }
+    if(!o.manual && !o.force && (e.perm || (e.next_at||0)>Date.now())) continue;
+    if(!o.manual && e.perm) continue;
+    if(OB_INFLIGHT.has(id)) continue;
+    OB_INFLIGHT.add(id);
+    try{
+      patchLog(e.invoice_no,{send_status:"sending",submission_id:e.id});
+      const r=await postOrder(e);
+      if(r.ok){
+        patchLog(e.invoice_no,{send_status:"sent",sent_at:new Date().toISOString(),send_err:"",email_sent:true,submission_id:e.id});   // log first, then outbox: a crash in between is harmless
+        obRemove(id); uiAfterSent(e);
+      }else{
+        const n=(e.tries||0)+(r.offline?0:1);
+        const nx=Object.assign({},e,{tries:n,err:r.error,perm:!r.retry,last_try:Date.now(),next_at:Date.now()+1000*OB_BACKOFF[Math.max(0,Math.min(n,OB_BACKOFF.length)-1)]});
+        obPut(nx); patchLog(e.invoice_no,{send_status:nx.perm?"failed":"queued",send_err:r.error,send_tries:n});
+        uiAfterFail(nx);
+      }
+    } finally { OB_INFLIGHT.delete(id); }
+  }
+  obSchedule(); obBar();
+}
+async function sendNow(order){
+  const inv=order.invoice_number; let e=obFind(inv);
+  const rec0=logRec(inv);
+  if(!e && rec0 && (rec0.send_status==="sent"||rec0.send_status==="emailed")){ closeReview(); SF.order=order; S.submit_emailed=true; S.submit_step="text"; save(); sfShow("sms",false); return; }   // already delivered: never send again
+  if(!e){ e={id:(rec0&&rec0.submission_id)||newSubId(),invoice_no:inv,order:JSON.parse(JSON.stringify(order)),tries:0,next_at:0,queued_at:new Date().toISOString(),err:"",perm:false}; obPut(e); }
+  OB_UI=e.id; patchLog(inv,{send_status:"sending",submission_id:e.id}); obBar();
+  closeReview(); sfShow("sending");
+  await obRun({only:e.id,manual:true});
+}
+function retryNow(){
+  const e=OB_UI?obById(OB_UI):obFind((SF.order||S.last_order||{}).invoice_number); if(!e) return;
+  OB_UI=e.id; sfShow("sending"); obRun({only:e.id,manual:true});
+}
+function closeQueued(){
+  const inv=(SF.order||{}).invoice_number;
+  if(S.last_order && S.last_order.invoice_number===inv && S.submit_pending){      // this order is the one just submitted: start a fresh order
+    S.submit_pending=false; S.submit_step="done"; save();
+    rememberSent(); newOrderAfterSubmit(); toast(t("queuedToast"),4000);
+  } else closeSflow();
+  obBar();
+}
+async function mailFallback(){
+  const e=OB_UI?obById(OB_UI):obFind((SF.order||S.last_order||{}).invoice_number); if(!e) return;
+  SF.order=e.order; SF.mode="send";
+  if(!emailFiles().length){ await startPrebuild(e.order); SF.order=e.order; }
+  doEmail();            // last resort: share sheet with the PDF (or the email app); drops the queued direct send
+}
+$("btnRetrySend").addEventListener("click",retryNow);
+$("btnMailFallback").addEventListener("click",mailFallback);
+$("sfQueuedClose").addEventListener("click",closeQueued);
+$("ohBody").addEventListener("click",e=>{ if(e.target.closest("#ohRetry")){ const o=OH.rec; const x=o&&obFind(o.invoice_number); if(x){ closeOrders(); OB_UI=x.id; SF.order=x.order; SF.mode="send"; sfShow("sending"); obRun({only:x.id,manual:true}); } } });
+window.addEventListener("online",()=>obRun({force:true}));
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") obRun({}); });
+(function obBoot(){      // a send that was cut off by closing the app is simply queued again
+  obRead().forEach(e=>{ const r=logRec(e.invoice_no); if(r && r.send_status==="sending") patchLog(e.invoice_no,{send_status:"queued"}); });
+  obBar(); obSchedule();
+  setTimeout(()=>{ if(!(S.submit_pending && S.last_order)) obRun({force:true}); },800);
+})();
+
+window.GR8C={CL,profileRaw,profileMissing,profileCustomer,clientSmsUrl,clientSmsBody,openMyInfo,EN,VI,totals,SHIP_FREE_C,SHIP_INFORM,obRead,obRun,obFind,sendNow,postOrder,webappReady,sendStatusText,retryNow,closeQueued,OB_BACKOFF};
 if(!Object.keys(profileRaw()).length) setTimeout(()=>openMyInfo(false),0);
 
 /* ---------------- boot ---------------- */
