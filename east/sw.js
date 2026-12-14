@@ -1,5 +1,5 @@
 // CLIENT DIRECT ORDER EAST service worker - offline cache (2026-12-11.1639). Only ever touches its own caches (gr8-client-east-*).
-const CACHE = 'gr8-client-east-5b51e80a24';
+const CACHE = 'gr8-client-east-es500-121426';
 const PREFIX = 'gr8-client-east-';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
